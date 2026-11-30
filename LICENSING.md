@@ -5,6 +5,7 @@ This is a **mixed-license repository and source package**. `package.json` says `
 | Paths or material | License / permissions | Boundaries |
 | --- | --- | --- |
 | Original reusable software: `src/**`, `scripts/**`, `tests/**`, `src/tokens.css`, components and helper code | **MIT**, [root LICENSE](LICENSE) | Copyright notice and full MIT permission notice must be retained on redistribution |
+| Original public experiment software and self-authored visual examples (`experiments/**`), unless separately marked | **MIT** for original code and expression | Keep the copyright and license notice; use synthetic data and review third-party rights before publication |
 | Original authored guides and project documents not separately marked | **MIT** for their original expression | Does not include copyrighted words or images owned by external authors |
 | `docs/research/typography-audit-2026-11-22.md`, `copy-audit-2026-11-22.md`, `hero-shortcuts-and-copy-2026-11-21.md`, `ilyakhov-copy-audit-2026-11-22.md`, `sources-and-licenses-audit-2026-11-22.md` | **CC BY 4.0**, limited to Vanya UI's independently owned original portions | Each is annotated in `REUSE.toml` and file header; third-party quotations are excluded |
 | `@vanya/brand`, pinned GitHub dependency | Own mixed license; [brand rights map](https://github.com/VanDalkvist/vanya-arc-brand/blob/c3aa7ce7672bb06932dda333ba8bc98e8290f5ae/LICENSING.md) | Its React/CSS software is MIT; approved mark geometry and SVG files have separate limited-use terms |

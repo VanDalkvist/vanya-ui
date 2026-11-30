@@ -37,8 +37,8 @@ for(const width of [320,390,1024,1440])test("Build in Public shared shell and br
  await expect(page.locator(".showcase-nav [aria-current=location]")).toHaveText("Компоненты");
 });
 
-test("static experiment route and explicitly published isolated visual",async({browser,request})=>{
- const context=await browser.newContext({javaScriptEnabled:false});
+test("static experiment route and explicitly published isolated visual",async({browser,request,baseURL})=>{
+ const context=await browser.newContext({javaScriptEnabled:false,baseURL});
  const page=await context.newPage();
  await page.goto("/build-in-public/#experiment-ac-p1-visual-weight");
  await expect(page.getByRole("heading",{level:1,name:"Build in Public"})).toBeVisible();

@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-11-30
+
 ### Added
 - Public Build in Public gallery at `/build-in-public/`, with a shared showcase header, history navigation, all experiment statuses, and explicitly reviewed visual previews. Catalog discovery is build-time and requires a manifest per experiment.
 
