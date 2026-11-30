@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { renderTokenReference } from "./token-reference";
 import { publicMarkdown, publishedDocuments, renderFullReference } from "./markdown-publication.mjs";
 import { renderExportIndex } from "./public-export-index.mjs";
+import { buildNativeUi } from "./build-native-ui.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const css = fs.readFileSync(path.join(root, "src/tokens.css"), "utf8");
@@ -39,6 +40,9 @@ fs.writeFileSync(path.join(refDir,"installation.md"),
  "# Install @vanya/ui\n\nInstall a verified immutable commit or use a local copy of the package:\n\n~~~sh\nbun add 'https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/<verified-40-char-commit-sha>'\n~~~\n\nImport tokens and register Tailwind sources:\n\n~~~css\n@import \"@vanya/ui/tokens.css\";\n@source \"../node_modules/@vanya/ui/src\";\n~~~\n\nReact 18/19, Tailwind 4 and TSX-capable bundler required. See https://github.com/VanDalkvist/vanya-ui/blob/main/README.md and https://ui.vanya-arc.dev/reference/agent-skill.md for the portable local agent workflow.\n");
 
 const version=JSON.parse(fs.readFileSync(path.join(root,"package.json"),"utf8")).version;
+const nativeDir=path.join(root,"public/native-ui");
+fs.mkdirSync(nativeDir,{recursive:true});
+fs.writeFileSync(path.join(nativeDir,"v1.json"),JSON.stringify(buildNativeUi({version,css,brandCss}))+"\n");
 const reference=renderFullReference(fs.readFileSync(path.join(root,"llms.txt"),"utf8"),version,route=>fs.readFileSync(path.join(root,"public",route),"utf8"));
 fs.writeFileSync(path.join(root,"public/llms-full.txt"),reference);
 

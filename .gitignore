@@ -20,3 +20,5 @@ browser-qa/artifacts/
 /public/index.md
 /public/reference/
 /public/LICENSE.txt
+
+/public/native-ui/

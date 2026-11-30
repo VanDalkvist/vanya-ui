@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-11-30
+
+### Added
+- Versioned native UI token distribution at `/native-ui/v1.json`, compiled from canonical UI and pinned brand CSS. Complete light/dark and shared roles; strict schema v1, independent of the tagged React package.
+
 ## [3.1.0] - 2026-11-30
 
 ### Added
