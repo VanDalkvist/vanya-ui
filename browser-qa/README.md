@@ -13,6 +13,10 @@ npm run test:browser
 
 Playwright first runs the full production `bun run build` (including sync and prerender), then starts/stops `vite preview` for the **compiled `dist/`** at `127.0.0.1:4173`. A dev-server-only green cannot prove production entrypoint wiring. No production deployment, no GitHub workflow, no external credentials. The browser toolchain lives in this subpackage so the existing `bun.lock` and production Worker dependency graph stay untouched. The exact Playwright package version is `1.65.1`; `package-lock.json` pins its transitive dependencies and `axe-core@4.14.1`. Use `npm --prefix browser-qa ci`; record Node/npm versions, browser version and lockfile hash. The `chromium` channel uses the full Chromium new-headless implementation, so the extra headless-shell download is unnecessary. Keep raw traces and local logs outside public Git.
 
+### Execution policy
+
+As of 2026-11-30, routine Cloudflare builds contain no Playwright or system browser preparation. Invoke focused or full suites explicitly; do not restore automatic browser runs. Site deploy may succeed with separately recorded QA outstanding.
+
 ### Existing Cloudflare Workers Builds (validation only)
 
 Use `bash browser-qa/cloudflare-browser.sh` as the browser portion of a manually initiated validation build on the exact candidate SHA. The build must end with `echo VALIDATION_ONLY_DO_NOT_DEPLOY`; leave the production trigger intact. The script uses the pinned Playwright package and browser, native APT dependency simulation, signed Ubuntu package indexes and user-owned temporary extraction. It verifies a real Chromium launch before testing. No root access or changes to the build image are needed. Both TypeScript checks run before browser execution. The cloud line reporter preserves failure details in build logs. Local HTML/JSON reports and traces are ephemeral unless explicitly exported. Visual baseline capture/compare remains a separate opt-in gate requiring the same browser, OS and fonts.

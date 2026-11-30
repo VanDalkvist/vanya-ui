@@ -1,6 +1,10 @@
 # Regression Gate — baseline and candidate
 Purpose: detect loss of previously working UI while refactoring. Applies to Composition and subsequent substantive visual or interaction changes. Existing browser-qa is the single browser runner. Existing machine gates, AP-054/056/057/068/069/076, and independent review stay in force.
 
+## Execution policy (owner decision, 2026-11-30)
+
+This gate is invoked explicitly for affected journeys and package/visual acceptance. Routine site publication runs `bun run verify:build` without browser setup or the full Playwright suite. Record unexecuted or failed browser evidence separately; site publication under the owner's approved scope does not imply visual or independent S9 acceptance. Preserve the existing oracles and baseline rules.
+
 ## Before changing a surface
 For a genuinely new surface with no prior implementation, record that baseline comparison is inapplicable to that surface; identify any existing shared surroundings and protect those journeys. Existing surfaces require actual baseline evidence or an explicit verification blocker.
 - Identify exact last successful source SHA, served version, affected and neighboring protected journeys. Capture a baseline from the compiled baseline or verified production. Record viewport, theme, browser, OS/font environment, actual outcome and known defects. Do not retroactively describe an unavailable baseline as captured.
@@ -39,7 +43,7 @@ Use baseline links/interaction checks before implementation; candidate-only geom
 ## Protected journeys
 | Area | Behavioral evidence |
 |---|---|
-| Navigation | Native anchor, all nine destinations, headings, sticky offset, history, real new-tab popup and original preserved |
+| Navigation | Native anchor, all public destinations, headings, sticky offset, history, real new-tab popup and original preserved |
 | Links | Every visible ActionLink has target-derived marker and safe rel, actual hover changes feedback, no size drift, visible keyboard focus, neighbor separation; every visible local link resolves to a successful resource and actual HTML fragment where applicable; text references reject HTML fallback; real keyboard popup reaches expected reference content |
 | Selection | Real collection changes, selected state vs hover, active option visible, disabled skip, focus restored |
 | Form/actions | dirty/invalid/save/cancel, error/success/pending actual outcomes, status grouping, stable field geometry |

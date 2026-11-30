@@ -10,7 +10,7 @@ Cloudflare Dashboard: Workers & Pages → **vanya-ui** → Settings → Builds.
 
 Build command:
 ```sh
-bun run test && bunx tsc --noEmit -p tsconfig.build.json && bun run build && bun run lint:design:pilot
+bun run verify:build
 ```
 
 Deploy command:
@@ -18,7 +18,7 @@ Deploy command:
 npx wrangler@4 deploy
 ```
 
-Cloudflare performs the frozen Bun installation from the committed `bun.lock` before the build command. The validation trigger includes non-production branches and excludes `main`; the production trigger is limited to `main`. Both retain their existing checks. Do not repeat the native install unless a build log proves it is needed.
+Cloudflare performs the frozen Bun installation from the committed `bun.lock` before the build command. The validation trigger includes non-production branches and excludes `main`; the production trigger is limited to `main`. Both use the same fast repository-owned build command. Do not repeat the native install unless a build log proves it is needed.
 
 Repository root: `/`. Wrangler config: `wrangler.jsonc`. It names the existing Worker `vanya-ui` and publishes assets from `dist/`. The already-attached custom domain belongs to the Worker; do not recreate it.
 
@@ -26,7 +26,7 @@ Repository root: `/`. Wrangler config: `wrangler.jsonc`. It names the existing W
 
 The canonical document is `/` with anchors `/#identity`, `/#typography`, `/#writing`, `/#principles`, `/#workspace` and `/#browser-navigation`. Legacy `/guidelines/navigation/` and `/showcase.html` use HTTP 301 redirects in `public/_redirects` (the old HTML fallback also has a link). Never configure an SPA fallback that serves home for arbitrary URLs.
 
-`bun run build` runs `bun run sync`, Vite, then `scripts/prerender.tsx`: it produces usable HTML at `dist/index.html` **without client JS** plus `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` and Markdown at `index.md` and `reference/*.md`. React hydrates the server-rendered tree for live interactions. `public/_headers` sets UTF-8 for Markdown and plain-text agent resources and scoped security headers. Build failures prevent production deployment. The build also checks that compiled CSS contains required brand/type tokens, shared component selectors and a generated utility. The networked `bun run lint:design:pilot` is a separate source check. See the static enforcement record for the current evidence and promotion criteria. Non-production builds use the same gate after calibration and end with `echo VALIDATION_ONLY_DO_NOT_DEPLOY`.
+`bun run build` runs `bun run sync`, Vite, then `scripts/prerender.tsx`: it produces usable HTML at `dist/index.html` **without client JS** plus `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` and Markdown at `index.md` and `reference/*.md`. React hydrates the server-rendered tree for live interactions. `public/_headers` sets UTF-8 for Markdown and plain-text agent resources and scoped security headers. Build failures prevent production deployment. The build also checks that compiled CSS contains required brand/type tokens, shared component selectors and a generated utility. The networked `bun run lint:design:pilot` remains available as an explicit QA command. Non-production builds use the same fast gate and end with `echo VALIDATION_ONLY_DO_NOT_DEPLOY`.
 
 ## Mixed-license publication
 
@@ -58,4 +58,15 @@ Cloudflare retains Worker versions and deployments. If a release breaks the live
 
 ## Intentional site release checkpoint (2026-11-26)
 
-Commit and push coherent work freely. Production Cloudflare Builds on `main` watches `release/vanya-ui.trigger`. Create or update it with a short release description at an intentional release checkpoint after relevant verification and required approval, or explicitly start the existing trigger for the approved exact main SHA. First marker creation requests a build. Confirm terminal build outcome and active version separately. Native path filters may be bypassed for empty pushes, 20+ commits or 3000+ changed files. The site checkpoint preserves the package version/tag policy; non-main validation, consumer smoke, public artifact and licensing checks remain unchanged.
+Commit and push coherent work freely. Production Cloudflare Builds on `main` watches `release/vanya-ui.trigger`. Create or update it with a short release description at an intentional release checkpoint after relevant verification and required approval, or explicitly start the existing trigger for the approved exact main SHA. First marker creation requests a build. Confirm terminal build outcome and active version separately. Native path filters may be bypassed for empty pushes, 20+ commits or 3000+ changed files. The site checkpoint preserves the package version/tag policy; non-main validation and public artifact/licensing checks remain active; consumer smoke is manual.
+
+## Routine build and manual QA (owner decision, 2026-11-30)
+
+`bun run verify:build` runs `test:fast`, production typecheck and actual static build, including SemVer, publication and compiled CSS checks. No browser setup, APT, installed consumer smoke or networked design-harness installations run in this command. Both existing Cloudflare triggers use it; preserve their branch/path filters and deploy commands. Separate explicit QA commands:
+
+- `bun run test` (full tests, including installed-tool harness E2E), or `bun run test:harness` alone.
+- `bun run lint:design:pilot` (installed-tool source lint).
+- `npm run test:consumer -- FULL_40_CHAR_SHA --harness` (installed consumer matrix).
+- `npm run test:browser -- build-in-public.spec.ts` (focused browser QA after pinned local browser setup); full suite via `npm run test:browser`.
+
+Site publication may proceed under this owner-approved scope with separate QA still open. A successful site build does not certify manual QA or approve a package tag. Retain previous failed/blocked receipts and report exact SHA and current evidence. Do not automatically restore expensive checks to Cloudflare triggers. Verify `/build-in-public/` anonymously after deployment.

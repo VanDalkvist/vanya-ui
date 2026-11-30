@@ -86,3 +86,7 @@
 ## 2026-11-30 — Header destination contracts and build timing
 - When adding a route, inventory both Vitest and native browser tests for fixed link counts and positional assumptions. Preserve old fragment identities and assert new route by href; geometry checks must cover every actual link. A count mismatch can prevent all downstream geometry checks from running. Retain the RED and verify the final candidate in Chromium.
 - Diagnose Cloudflare duration with complete paginated logs and timestamped stage boundaries against a prior successful exact-SHA build. Ubuntu package transfer rate varied from 6–11 MB/s to ~0.4 MB/s with identical dependency volume. Do not infer a product performance regression from total build time. Investigate reusable verified browser environment separately; retain full release gate.
+
+
+## 2026-11-30 — Separate routine build from heavy QA
+- Owner decision: use one repo-owned `verify:build` command in both existing Workers Builds triggers; keep browser/APT, installed consumer smoke, installed-tool design lint and harness E2E explicit. Preserve test coverage and manual runners. Site release status is distinct from independent QA and package tag acceptance. Check trigger readback after changing provider configuration; preserve branch/path filters and deploy target. Never silently report skipped/manual tests as passing.
