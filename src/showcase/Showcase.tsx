@@ -11,11 +11,17 @@ import { ComponentCatalog } from "./ComponentCatalog";
 import { ShowcaseHeader } from "./ShowcaseHeader";
 import { AgentSection } from "./AgentSection";
 import { ShowcaseFooter } from "./ShowcaseFooter";
-export function Showcase(){
+import { BuildInPublicPage } from "./BuildInPublicPage";
+import { useShowcaseNavigation } from "./useShowcaseNavigation";
+import type { ShowcasePage } from "./showcase-routes";
+import type { ExperimentRecord } from "./experiment-types";
+export function Showcase({initialPage="home",experiments=[]}:{initialPage?:ShowcasePage;experiments?:readonly ExperimentRecord[]}={}){
+ const page=useShowcaseNavigation(initialPage);
  return <>
-  <a href="#principles" className="skip-link">К содержанию</a>
-  <ShowcaseHeader />
+  <a href={page==="home"?"#principles":"#main-content"} className="skip-link">К содержанию</a>
+  <ShowcaseHeader page={page} />
   <main id="main-content">
+   {page==="build-in-public"?<BuildInPublicPage experiments={experiments}/>:<>
    <Scene />
    <IdentitySection/>
    <TypographySection/>
@@ -32,7 +38,8 @@ export function Showcase(){
     </CatalogSection>
    </section>
    <AgentSection/>
+   </>}
   </main>
-  <ShowcaseFooter />
+  <ShowcaseFooter topHref={page==="home"?"/#composition":"#main-content"} />
  </>;
 }

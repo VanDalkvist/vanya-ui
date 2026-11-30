@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowUp } from "lucide-react";
 import { ActionLink, VanyaArcLockup } from "../index";
 
-export function ShowcaseFooter(){
+export function ShowcaseFooter({topHref="/#composition"}:{topHref?:string}={}){
   return <footer className="showcase-footer">
     <div className="showcase-footer-main">
       <div className="showcase-footer-identity">
@@ -20,7 +20,7 @@ export function ShowcaseFooter(){
     </div>
     <div className="showcase-footer-meta">
       <span>© 2026 <ActionLink variant="prose" href="https://vanya-arc.dev" target="_blank" rel="noopener noreferrer">Ваня Афанасов</ActionLink></span>
-      <a className="showcase-footer-to-top" href="/#composition">Наверх <ArrowUp size={13} aria-hidden="true" /></a>
+      <a className="showcase-footer-to-top" href={topHref}>Наверх <ArrowUp size={13} aria-hidden="true" /></a>
     </div>
   </footer>;
 }

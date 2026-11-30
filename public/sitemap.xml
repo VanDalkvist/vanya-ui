@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ui.vanya-arc.dev/</loc></url>
+  <url><loc>https://ui.vanya-arc.dev/build-in-public/</loc></url>
   <url><loc>https://ui.vanya-arc.dev/index.md</loc></url>
   <url><loc>https://ui.vanya-arc.dev/agents/</loc></url>
   <url><loc>https://ui.vanya-arc.dev/reference/design-harness-quickstart.md</loc></url>

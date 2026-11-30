@@ -1,0 +1,53 @@
+import {expect,test} from "@playwright/test";
+
+for(const width of [320,390,1024,1440])test("Build in Public shared shell and browser history "+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await page.goto("/#typography");
+ const header=page.locator(".showcase-header");
+ const nav=header.getByRole("link",{name:"Build in Public"});
+ const links=await header.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")));
+ await header.evaluate(el=>el.setAttribute("data-qa-retained","yes"));
+ await page.evaluate(async()=>{await document.fonts.ready});
+ await expect(header.locator('[aria-current="location"]')).toHaveText("Типографика");
+ const originalY=await page.evaluate(()=>scrollY);
+ await nav.click();
+ await expect(page).toHaveURL(/\/build-in-public\/$/);
+ await expect(page.getByRole("heading",{level:1,name:"Build in Public"})).toBeVisible();
+ await expect(page).toHaveTitle("Build in Public — Vanya Arc / UI");
+ await expect(header).toHaveAttribute("data-qa-retained","yes");
+ expect(await header.locator("a").evaluateAll(items=>items.map(item=>item.getAttribute("href")))).toEqual(links);
+ await expect(nav).toHaveAttribute("aria-current","page");
+ await expect(page.locator("main h1")).toBeFocused();
+ await expect(page.locator("#experiment-ac-p1-visual-weight")).toContainText("Запланирован");
+ await expect(page.locator("#experiment-attention-composition")).toContainText("Снят с разработки");
+ await expect(page.locator("#experiment-ac-p1-visual-weight iframe")).toHaveAttribute("sandbox","allow-scripts");
+ await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.goBack();
+ await expect(page).toHaveURL(/#typography$/);
+ await expect(header).toHaveAttribute("data-qa-retained","yes");
+ await expect(header.locator('[aria-current="location"]')).toHaveText("Типографика");
+ await expect.poll(()=>page.evaluate(y=>Math.abs(scrollY-y),originalY)).toBeLessThanOrEqual(3);
+ await page.goForward();
+ await expect(nav).toHaveAttribute("aria-current","page");
+ await page.reload();
+ await expect(page.getByRole("heading",{level:1,name:"Build in Public"})).toBeVisible();
+ await page.locator(".showcase-header").getByRole("link",{name:"Компоненты",exact:true}).click();
+ await expect(page).toHaveURL(/#catalog$/);
+ await expect(page.locator(".showcase-nav [aria-current=location]")).toHaveText("Компоненты");
+});
+
+test("static experiment route and explicitly published isolated visual",async({browser,request})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});
+ const page=await context.newPage();
+ await page.goto("/build-in-public/#experiment-ac-p1-visual-weight");
+ await expect(page.getByRole("heading",{level:1,name:"Build in Public"})).toBeVisible();
+ await expect(page.locator("#experiment-ac-p1-visual-weight")).toContainText("Визуальный вес");
+ await expect(page.locator(".showcase-header")).toBeVisible();
+ await context.close();
+ const asset=await request.get("/experiment-previews/ac-p1-visual-weight/sketch.html");
+ expect(asset.ok()).toBe(true);
+ expect(asset.headers()["content-security-policy"]).toContain("sandbox allow-scripts");
+ expect(asset.headers()["content-security-policy"]).toContain("connect-src 'none'");
+ expect(await asset.text()).toContain("Равномерный вес");
+});
