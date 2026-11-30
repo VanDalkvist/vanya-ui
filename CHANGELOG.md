@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-11-30
+
+### Changed
+- Shared small corner radius increases from 4px to 5px; native consumers receive the same canonical token through the v1 contract.
+
 ## [3.2.0] - 2026-11-30
 
 ### Added
