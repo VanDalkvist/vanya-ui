@@ -50,7 +50,7 @@ describe("license compliance and published notices",()=>{
   expect(publishedDocuments["THIRD_PARTY_NOTICES.md"]).toBe("reference/third-party.md");
   expect(read("src/showcase/ShowcaseFooter.tsx")).toContain('href="/reference/licensing.md"');
   expect(read("src/showcase/ShowcaseFooter.tsx")).toContain('https://github.com/VanDalkvist/vanya-arc-brand');
-  expect(read("src/showcase/Showcase.tsx")).toContain("<ShowcaseFooter />");
+  expect(read("src/showcase/Showcase.tsx")).toMatch(/<ShowcaseFooter\b/);
   expect(read("llms.txt")).toContain("/reference/third-party.md");
   expect(read("llms.txt")).toContain("/licenses.txt");
  });

@@ -25,7 +25,8 @@ describe("shortcut notation and keyboard UX", () => {
     render(<Showcase/>);
     const header=document.querySelector(".showcase-header") as HTMLElement;
     const nav=within(header).getByRole("navigation",{name:"Навигация"});
-    expect(within(nav).getAllByRole("link")).toHaveLength(9);
+    expect(nav.querySelectorAll('a[href^="/#"]')).toHaveLength(9);
+    expect(within(nav).getByRole("link",{name:"Build in Public"})).toHaveAttribute("href","/build-in-public/");
     expect(within(nav).getByRole("link",{name:"Айдентика"})).toHaveAttribute("href","/#identity");
     expect(within(nav).getByRole("link",{name:"Агентам"})).toHaveAttribute("href","/#agents");
     fireEvent.keyDown(window,{key:"g",code:"KeyG"});

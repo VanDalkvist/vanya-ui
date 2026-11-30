@@ -18,7 +18,9 @@ describe("single longread navigation",()=>{
   const headers=container.querySelectorAll<HTMLElement>("header.showcase-header");
   expect(headers).toHaveLength(1);
   const nav=within(headers[0]).getByRole("navigation",{name:"Навигация"});
-  expect(within(nav).getAllByRole("link")).toHaveLength(9);
+  expect(nav.querySelectorAll('a[href^="/#"]')).toHaveLength(9);
+  expect(within(nav).getAllByRole("link")).toHaveLength(10);
+  expect(within(nav).getByRole("link",{name:"Build in Public"})).toHaveAttribute("href","/build-in-public/");
   for(const [id,label] of [["composition","Обзор"],["identity","Айдентика"],["typography","Типографика"],["writing","Тексты"],["principles","Принципы"],["catalog","Компоненты"],["workspace","Рабочие поверхности"],["setup","Подключение"],["agents","Агентам"]]){
    expect(document.getElementById(id)).not.toBeNull();
    expect(within(nav).getByRole("link",{name:label})).toHaveAttribute("href","/#"+id);
@@ -37,6 +39,26 @@ describe("single longread navigation",()=>{
    expect(header?.querySelector("h2")?.textContent).toBe(link?.textContent);
    expect(header?.querySelector(".catalog-intro")).toBeInTheDocument();
   }
+ });
+});
+
+describe("public experiment destination",()=>{
+ it("retains native header and license navigation, and displays planned, superseded and missing-preview records",()=>{
+  const {container}=render(<Showcase initialPage="build-in-public" experiments={[
+   {id:"sample",title:"Visual sample",question:"A synthetic test",status:"planned",updated:"2026-11-30",preview:{url:"/experiment-previews/sample/sketch.html",kind:"html",label:"Sketch"}},
+   {id:"retired",title:"Retired sample",question:"A synthetic test",status:"superseded",updated:"2026-11-30",preview:null}
+  ]}/>);
+  const header=container.querySelector<HTMLElement>(".showcase-header")!;
+  const nav=within(header).getByRole("navigation",{name:"Навигация"});
+  expect(nav.querySelectorAll('a[href^="/#"]')).toHaveLength(9);
+  expect(within(nav).getByRole("link",{name:"Build in Public"})).toHaveAttribute("aria-current","page");
+  expect(screen.getByRole("heading",{level:1,name:"Build in Public"})).toBeInTheDocument();
+  expect(container.querySelector("#experiment-sample")).toHaveTextContent("Запланирован");
+  expect(container.querySelector("#experiment-sample iframe")).toHaveAttribute("sandbox","allow-scripts");
+  expect(container.querySelector("#experiment-retired")).toHaveTextContent("Снят с разработки");
+  expect(container.querySelector("#experiment-retired")).toHaveTextContent("Макет пока не создан");
+  expect(container.querySelector('footer a[href="/reference/licensing.md"]')).toBeInTheDocument();
+  cleanup();
  });
 });
 

@@ -48,6 +48,9 @@ describe("public search and agent discovery",()=>{
   expect(read("scripts/markdown-publication.mjs")).toContain("docs/patterns/keyboard-shortcuts.md");
   expect(read("llms.txt")).toContain("/index.md");
   expect(read("scripts/markdown-publication.mjs")).toContain("docs/site-overview.md");
-  expect(read("scripts/prerender.tsx")).toContain("renderToString(<Showcase/>");
+  expect(read("public/sitemap.xml")).toContain("/build-in-public/");
+  const prerender=read("scripts/prerender.tsx");
+  expect(prerender).toContain("renderToString(<Showcase experiments={records}/>");
+  expect(prerender).toContain('renderToString(<Showcase initialPage="build-in-public" experiments={records}/>');
  });
 });

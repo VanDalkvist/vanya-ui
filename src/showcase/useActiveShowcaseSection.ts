@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The viewport is the source of truth for the active in-page section.
@@ -55,7 +55,10 @@ function sectionForHash(ids: readonly string[]): string | null {
 
 export function useActiveShowcaseSection(ids: readonly string[]) {
   const [active, setActive] = useState<string>(ids[0] ?? "");
+  const firstEffect=useRef(true);
   useEffect(() => {
+    const cold=firstEffect.current;
+    firstEffect.current=false;
     let frame = 0;
     const header = document.querySelector<HTMLElement>(".showcase-header");
     const root = document.documentElement;
@@ -86,7 +89,7 @@ export function useActiveShowcaseSection(ids: readonly string[]) {
     // navigation. Never override history restoration or a user who has moved.
     const initialHash = window.location.hash;
     const navigation = window.performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
-    let initialPending = Boolean(initialHash) && navigation?.type === "navigate";
+    let initialPending = cold && Boolean(initialHash) && navigation?.type === "navigate";
     const cancelInitial = () => { initialPending = false; };
     const settleInitial = () => {
       void (document.fonts?.ready ?? Promise.resolve()).then(() => {
