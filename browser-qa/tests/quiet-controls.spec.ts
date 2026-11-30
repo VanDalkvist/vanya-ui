@@ -281,18 +281,22 @@ test("pointer-open selection has a check without a resting fill; keyboard moveme
  await expect(section.getByRole("listitem")).toHaveText(["Маяк на холме"]);
 });
 
-test("all nine destinations are visible and reachable without a horizontal scroll strip",async({page})=>{
+test("all ten destinations are visible and reachable without a horizontal scroll strip",async({page})=>{
  for(const width of [1440,1200,1024,768,390,320]){
   await page.setViewportSize({width,height:900});
   await page.goto("/");
   const links=page.locator(".showcase-nav a");
-  await expect(links).toHaveCount(9);
+  await expect(links).toHaveCount(10);
+  await expect(page.locator('.showcase-nav a[href^="/#"]')).toHaveCount(9);
+  const publicLink=page.locator('.showcase-nav a[href="/build-in-public/"]');
+  await expect(publicLink).toHaveCount(1);
   const geometry=await links.evaluateAll(nodes=>nodes.map(el=>{
    const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};
   }));
   for(const r of geometry){expect(r.width).toBeGreaterThan(0);expect(r.left).toBeGreaterThanOrEqual(0);expect(r.right).toBeLessThanOrEqual(width+1);}
-  await links.last().click();await expect(page).toHaveURL(/#agents$/);
-  await expect(links.last()).toHaveAttribute("aria-current","location");
+  const agents=page.locator('.showcase-nav a[href="/#agents"]');
+  await agents.click();await expect(page).toHaveURL(/#agents$/);
+  await expect(agents).toHaveAttribute("aria-current","location");
  }
 });
 

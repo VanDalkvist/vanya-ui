@@ -81,3 +81,8 @@
 
 ## 2026-11-28 — Main-first and native overflow oracle
 - Owner explicitly requires Vanya UI work directly on main and real production checkpoints. Read AGENTS; avoid feature/research branches and PRs absent explicit request. Fast-forward only, preserve concurrent commits, validate exact released SHA and active version. Release 3.0.1 03073cb25770df426bbcaa539c89a059ef68de1e succeeded after a real Minimap row-local overflow RED. The root page width alone missed this defect; retain row-level oracle, injected negative control and component endpoint tests at 320/390/1024/1440. Preserve actual failures and fix the owning primitive. Cloudflare build log response may truncate at an arbitrary test; follow returned cursor until final page before interpreting suite outcome. Confirm actual deployment separately. Evidence: Test Cleanup final ledger and plan.
+
+
+## 2026-11-30 — Header destination contracts and build timing
+- When adding a route, inventory both Vitest and native browser tests for fixed link counts and positional assumptions. Preserve old fragment identities and assert new route by href; geometry checks must cover every actual link. A count mismatch can prevent all downstream geometry checks from running. Retain the RED and verify the final candidate in Chromium.
+- Diagnose Cloudflare duration with complete paginated logs and timestamped stage boundaries against a prior successful exact-SHA build. Ubuntu package transfer rate varied from 6–11 MB/s to ~0.4 MB/s with identical dependency volume. Do not infer a product performance regression from total build time. Investigate reusable verified browser environment separately; retain full release gate.
