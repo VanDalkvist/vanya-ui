@@ -47,10 +47,17 @@ cat > "$APT_CONFIG" <<EOF
 Dir::State::lists "$scratch/lists";
 Dir::Cache "$scratch/cache";
 APT::Get::List-Cleanup "false";
+// Bound unreliable egress to this QA subprocess; keep signed sources.
+Acquire::ForceIPv4 "true";
+Acquire::http::Timeout "15";
+Acquire::https::Timeout "15";
+Acquire::Retries "1";
 #clear APT::Update::Post-Invoke;
 #clear APT::Update::Post-Invoke-Success;
 EOF
-apt-get update
+echo "QA_APT_UPDATE_START ipv4=true deadline=120s"
+timeout --kill-after=5s 120s apt-get -c "$APT_CONFIG" update --error-on=any
+echo "QA_APT_UPDATE_COMPLETE"
 set +e
 report=$(npm exec -- playwright install-deps chromium --dry-run 2>&1)
 status=$?
@@ -60,7 +67,9 @@ if [ "$status" -ne 0 ]; then
   # Playwright 1.65.1 prints the exact apt simulation closure, one name per line.
   packages=$(printf '%s\n' "$report" | awk '/^Missing system dependencies \([0-9]+\):$/{found=1;next} found && /^  [a-z0-9][a-z0-9.+:-]*$/{print $1}')
   test -n "$packages" || { echo "Unable to resolve missing system packages" >&2; exit 1; }
-  (cd "$scratch/debs" && apt-get download $packages)
+  echo "QA_APT_DOWNLOAD_START deadline=180s"
+  (cd "$scratch/debs" && timeout --kill-after=5s 180s apt-get -c "$APT_CONFIG" download $packages)
+  echo "QA_APT_DOWNLOAD_COMPLETE"
   for deb in "$scratch"/debs/*.deb; do dpkg-deb -x "$deb" "$scratch/libs"; done
 fi
 fi
