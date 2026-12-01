@@ -82,9 +82,10 @@ export function createMarkup({root,scope,mode:initial='off'}:MarkupOptions):Mark
     for(const el of observed)if(!nextObserved.has(el)){resizes?.unobserve(el);observed.delete(el);}
     for(const el of nextObserved)if(!observed.has(el)){resizes?.observe(el);observed.add(el);}
     const v=viewport();
+    const modalOpen=doc.querySelector('dialog:modal')!==null;
     const targets=nodes.map((el):{el:Element;label:string;rect:Rect|null;status:MarkupTarget['status']}=>{
       const raw=el.getAttribute(attribute)!,valid=mode==='addresses'?validAddress(raw):raw.trim().length>0&&raw.length<=120;
-      const rect=visibleRect(el,v),status:MarkupTarget['status']=!valid?'invalid':mode==='addresses'&&(counts.get(raw)??0)>1?'duplicate':rect?'visible':'hidden';
+      const rect=modalOpen&&!el.closest('dialog:modal')?null:visibleRect(el,v),status:MarkupTarget['status']=!valid?'invalid':mode==='addresses'&&(counts.get(raw)??0)>1?'duplicate':rect?'visible':'hidden';
       return {el,label:valid?raw:'Invalid label',rect,status};
     });
     const candidates=targets.filter(t=>t.rect&&(t.status==='visible'||t.status==='duplicate'||t.status==='invalid')).sort((a,b)=>a.label<b.label?-1:a.label>b.label?1:0);
@@ -100,8 +101,9 @@ export function createMarkup({root,scope,mode:initial='off'}:MarkupOptions):Mark
     });
     for(const [p,l] of layers)if(!parents.has(p)){l.host.remove();layers.delete(p);}
     const measurements=entries.map(e=>({e,b:e.span.getBoundingClientRect(),origin:e.l.host.getBoundingClientRect()}));
-    const occupied:Rect[]=[];let overflow=0;
+    const occupiedByLayer=new Map<HTMLElement,Rect[]>();let overflow=0;
     for(const {e,b,origin} of measurements){
+      const occupied=occupiedByLayer.get(e.l.host)??[];occupiedByLayer.set(e.l.host,occupied);
       const local=clip(v,origin),p=placeLabel(e.target.rect!,b.width,b.height,local,occupied,e.zone);
       if(!p){e.span.remove();if(e.target.status==='visible')e.target.status='overflow';overflow++;continue;}
       occupied.push(p);const sx=width(origin)/Math.max(1,e.l.host.clientWidth),sy=height(origin)/Math.max(1,e.l.host.clientHeight);

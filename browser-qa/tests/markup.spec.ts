@@ -81,3 +81,22 @@ test('dense scoped markup reports overflow and stops scheduling when idle or off
   expect(requests).toEqual([]);expect(errors).toEqual([]);
   await page.evaluate(()=>window.markup.destroy());
 });
+
+test('modal labels have priority over dense background and restore on close',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const response=await page.request.get('/markup.js');expect(response.ok()).toBe(true);
+  const buttons=Array.from({length:100},(_,i)=>'<button data-tag="E'+String(i+1).padStart(3,'0')+'">'+(i+1)+'</button>').join('');
+  await page.setContent('<!doctype html><style>body{margin:0}button{width:70px;height:24px}dialog{width:180px;height:100px}#back{position:fixed;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:24px;align-content:center}</style><div id="back">'+buttons+'</div><dialog><button data-tag="E999">Close</button></dialog>');
+  await page.addScriptTag({content:await response.text()});
+  await page.evaluate(()=>{
+    window.markup=window.VanyaMarkup.createMarkup({root:document,scope:'example',mode:'addresses'});
+    document.querySelector('dialog')!.showModal();
+  });
+  await expect.poll(()=>page.evaluate(()=>window.markup.getTargets().find(t=>t.label==='E999')?.status)).toBe('visible');
+  await expect(page.locator('dialog [data-vui-markup-label]')).toHaveText('E999');
+  expect(await page.evaluate(()=>window.markup.getTargets().filter(t=>t.label!=='E999'&&t.status!=='hidden').length)).toBe(0);
+  await page.evaluate(()=>document.querySelector('dialog')!.close());
+  await expect.poll(()=>page.evaluate(()=>window.markup.getTargets().filter(t=>t.label!=='E999'&&t.status==='visible').length)).toBeGreaterThan(0);
+  await expect(page.locator('dialog [data-vui-markup-layer]')).toHaveCount(0);
+  await page.evaluate(()=>window.markup.destroy());
+});
