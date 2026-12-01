@@ -1,3 +1,4 @@
+import {startShowcaseRelease} from "./release-update";
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../tokens.css";
@@ -11,3 +12,5 @@ const page=pageForPath(location.pathname)??"home";
 const app=<Showcase initialPage={page} experiments={experiments}/>;
 if(root.hasChildNodes())hydrateRoot(root,app);
 else createRoot(root).render(app);
+
+startShowcaseRelease();

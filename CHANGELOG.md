@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-01
+
+### Added
+- The public showcase and agent documentation detect a newer deployed release and refresh the current page when visible. The same-origin version endpoint returns only release metadata.
+
+
 ## [3.3.0] - 2026-12-01
 
 ### Added
