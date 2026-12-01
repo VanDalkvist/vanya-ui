@@ -1,29 +1,40 @@
 import React from "react";
 import { clsx } from "clsx";
-import { CircleArrowUp } from "lucide-react";
-import { ActionButton } from "./ActionButton";
+import { Check, CircleArrowUp, Clock, LoaderCircle, RotateCcw } from "lucide-react";
 
+export type VersionStatusGlyph = "check" | "arrow-up" | "spinner" | "clock" | "retry";
+
+/** Entirely caller-controlled presentation. */
+export interface VersionStatusProps {
+  glyph: VersionStatusGlyph;
+  label: string;
+  tone?: "quiet" | "accent";
+  busy?: boolean;
+  disabled?: boolean;
+  onClick?: () => void;
+}
 export interface VersionLabelProps {
   /** Caller-owned application SemVer. */
   version: string;
   className?: string;
   title?: string;
   "aria-label"?: string;
-  /** Present only when the application has detected a different deployed release. */
-  update?: {version:string; onUpdate:()=>void; blocked?:boolean; pending?:boolean; title?:string};
+  /** A supplied descriptor always renders exactly one status glyph. */
+  status?: VersionStatusProps;
 }
+const glyphs = {check:Check,"arrow-up":CircleArrowUp,spinner:LoaderCircle,clock:Clock,retry:RotateCcw} as const;
 
-export function VersionLabel({version,className,title,"aria-label":ariaLabel,update}:VersionLabelProps) {
+export function VersionLabel({version,className,title,"aria-label":ariaLabel,status}:VersionLabelProps) {
   const value=version.replace(/^v+/i,"");
-  const next=update?.version.replace(/^v+/i,"");
   const label=<span className={clsx("ui-type-metadata text-ink-soft tabular-nums whitespace-nowrap shrink-0",className)} data-ui-version={value} title={title} aria-label={ariaLabel}>v{value}</span>;
-  if(!update||next===value)return label;
-  const description=update.title??(update.blocked?"Сохрани изменения, чтобы обновить приложение":update.pending?"Проверяем обновление…":"Обновить приложение до v"+next);
+  if(!status)return label;
+  const Glyph=glyphs[status.glyph];
+  const disabled=!!status.disabled||!!status.busy||!status.onClick;
   return <span className="ui-version-with-update">
     {label}
-    <ActionButton variant="accent" size="sm" className="ui-version-update" title={description} aria-label={"Обновить приложение до v"+next} aria-disabled={!!update.blocked||!!update.pending} aria-busy={update.pending||undefined} onClick={update.onUpdate}>
-      <CircleArrowUp aria-hidden="true"/>
-    </ActionButton>
-    <span className="sr-only" role="status">{description}</span>
+    <button type="button" className="ui-action-button ui-feedback-text ui-version-update" data-variant={status.tone==="accent"?"accent":"text"} data-glyph={status.glyph} title={status.label} aria-label={status.label} aria-disabled={disabled} aria-busy={status.busy||undefined} onClick={event=>{if(disabled){event.preventDefault();return}status.onClick?.()}}>
+      <Glyph aria-hidden="true"/>
+    </button>
+    <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{status.label}</span>
   </span>;
 }

@@ -50,4 +50,15 @@ it("formats release metadata with exactly one v and preserves unprefixed machine
  rerender(<VersionLabel version="V1.2.3+build.4"/>);expect(screen.getByText("v1.2.3+build.4")).toHaveAttribute("data-ui-version","1.2.3+build.4");
 });
 
-it("shows one explicit update button only for a different available release",()=>{const click=vi.fn();const {rerender}=render(<VersionLabel version="1.0.0"/>);expect(screen.queryByRole("button")).not.toBeInTheDocument();rerender(<VersionLabel version="1.0.0" update={{version:"1.0.1",onUpdate:click}}/>);const b=screen.getByRole("button",{name:"Обновить приложение до v1.0.1"});expect(b).toHaveAttribute("title","Обновить приложение до v1.0.1");const label=screen.getByText("v1.0.0");expect(label).toBeVisible();expect(label.nextElementSibling).toBe(b);fireEvent.click(b);expect(click).toHaveBeenCalledTimes(1);rerender(<VersionLabel version="1.0.0" update={{version:"1.0.1",onUpdate:click,blocked:true}}/>);expect(b).toHaveAttribute("aria-disabled","true");fireEvent.click(b);expect(click).toHaveBeenCalledTimes(1);rerender(<VersionLabel version="1.0.1" update={{version:"1.0.1",onUpdate:click}}/>);expect(screen.queryByRole("button")).not.toBeInTheDocument()});
+it("renders a single controlled status glyph directly after metadata, retaining the action across states",()=>{
+ const click=vi.fn();const {rerender}=render(<VersionLabel version="1.0.0" status={{glyph:"check",label:"Current"}}/>);
+ const b=screen.getByRole("button",{name:"Current"});const label=screen.getByText("v1.0.0");
+ expect(label.nextElementSibling).toBe(b);expect(b).toHaveAttribute("aria-disabled","true");expect(b.querySelectorAll("svg")).toHaveLength(1);
+ for(const [glyph,name] of [["arrow-up","Available"],["spinner","Checking"],["clock","Waiting"],["retry","Retry"],["check","Current"]] as const){
+  rerender(<VersionLabel version="1.0.0" status={{glyph,label:name,busy:glyph==="spinner",disabled:glyph==="clock"||glyph==="check",onClick:click}}/>);
+  expect(screen.getByRole("button",{name})).toBe(b);expect(b).toHaveAttribute("data-glyph",glyph);expect(b.querySelectorAll("svg")).toHaveLength(1);expect(b.textContent).toBe("");expect(screen.getByRole("status")).toHaveTextContent(name);
+  fireEvent.click(b);
+ }
+ expect(click).toHaveBeenCalledTimes(2);
+ rerender(<VersionLabel version="1.0.1"/>);expect(screen.queryByRole("button")).not.toBeInTheDocument();
+});

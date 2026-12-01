@@ -111,4 +111,4 @@ export {SurfaceHeader,type SurfaceHeaderProps} from "./components/SurfaceHeader"
 export {WorkflowStrip,type WorkflowStripProps} from "./components/WorkflowStrip";
 export type {InspectorCompactContext} from "./components/InspectDrawer";
 export {CostIndicator,type CostIndicatorProps,type CostCertainty} from "./components/CostIndicator";
-export { VersionLabel, type VersionLabelProps } from "./components/VersionLabel";
+export { VersionLabel, type VersionLabelProps, type VersionStatusProps, type VersionStatusGlyph } from "./components/VersionLabel";

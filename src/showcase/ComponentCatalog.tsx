@@ -259,8 +259,15 @@ export function ComponentCatalog() {
     <QuietDocumentDemo/>
     <QuietInspectorDemo/>
     <QuietConfirmationDemo/>
-    <CatalogSection id="version-label" title="VersionLabel" description="Номер версии, который передаёт приложение.">
-      <VersionLabel version="1.2.3"/>
+    <CatalogSection id="version-label" title="VersionLabel" description="Версия и компактная управляемая иконка состояния.">
+      <div className="flex flex-wrap items-center gap-6">
+        <VersionLabel version="1.2.3"/>
+        <VersionLabel version="1.2.3" status={{glyph:"check",label:"Актуально"}}/>
+        <VersionLabel version="1.2.3" status={{glyph:"arrow-up",label:"Доступно обновление",tone:"accent",onClick:()=>{}}}/>
+        <VersionLabel version="1.2.3" status={{glyph:"spinner",label:"Выполняется",busy:true,tone:"accent"}}/>
+        <VersionLabel version="1.2.3" status={{glyph:"clock",label:"Ожидает"}}/>
+        <VersionLabel version="1.2.3" status={{glyph:"retry",label:"Повторить",tone:"accent",onClick:()=>{}}}/>
+      </div>
     </CatalogSection>
     <CatalogSection id="sine-wave" title="SineWave" description="Наклонная линия и точечные ветки от событий. Геометрия из Синусоиды.">
       <SineWave className="h-60" fit origin={590} events={[

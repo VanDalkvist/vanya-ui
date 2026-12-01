@@ -1,4 +1,3 @@
-import {startShowcaseRelease} from "./release-update";
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../tokens.css";
@@ -10,4 +9,3 @@ if(!root)throw new Error("Agent page mount point #root is missing");
 if(root.hasChildNodes())hydrateRoot(root,<AgentPage/>);
 else createRoot(root).render(<AgentPage/>);
 
-startShowcaseRelease();
