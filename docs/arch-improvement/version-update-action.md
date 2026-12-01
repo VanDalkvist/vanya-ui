@@ -1,0 +1,3 @@
+# VersionLabel update action
+
+Owner requested an upward arrow inside the version component when a release is available. Research: Chrome relaunch prompt https://support.google.com/chrome/answer/95414 ; VS Code title bar indicator https://github.com/microsoft/vscode/blob/main/src/vs/platform/update/common/update.config.contribution.ts ; accidental restart reports https://github.com/microsoft/vscode/issues/320925 ; Lucide circle-arrow-up. Decision: optional consumer-owned explicit action, finite appearance cue, no constant animation, no new colors, reduced motion, native title and accessible name. Component remains transport agnostic; no deployment metadata beyond caller version. Tests cover absence, presence, explicit click and blocked state. Visual acceptance pending.

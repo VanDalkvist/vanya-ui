@@ -942,3 +942,10 @@
     .ui-feedback-segment:has(>svg:only-child):focus-visible{outline-color:Highlight;}
   }
 }
+
+/* Version metadata: an explicit release command appears only when available. */
+.ui-version-with-update{display:inline-flex;align-items:center;gap:var(--size-sm-gap);flex-shrink:0;white-space:nowrap}
+.ui-version-update{justify-content:center;min-width:var(--size-md-height);padding-inline:var(--size-sm-padding);animation:ui-version-arrival 550ms ease-out 2}
+.ui-version-update[aria-disabled=true]{opacity:.55;animation:none;cursor:default}
+@keyframes ui-version-arrival{0%,100%{opacity:1}50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.ui-version-update{animation:none}}

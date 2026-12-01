@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-01
+
+### Added
+- Optional explicit release action in VersionLabel with a compact upward arrow, accessible tooltip and reduced-motion arrival cue.
+
+
 ## [3.3.1] - 2026-12-01
 
 ### Added
