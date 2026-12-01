@@ -20,10 +20,10 @@ export function VersionLabel({version,className,title,"aria-label":ariaLabel,upd
   if(!update||next===value)return label;
   const description=update.title??(update.blocked?"Сохрани изменения, чтобы обновить приложение":update.pending?"Проверяем обновление…":"Обновить приложение до v"+next);
   return <span className="ui-version-with-update">
+    {label}
     <ActionButton variant="accent" size="sm" className="ui-version-update" title={description} aria-label={"Обновить приложение до v"+next} aria-disabled={!!update.blocked||!!update.pending} aria-busy={update.pending||undefined} onClick={update.onUpdate}>
       <CircleArrowUp aria-hidden="true"/>
     </ActionButton>
-    {label}
     <span className="sr-only" role="status">{description}</span>
   </span>;
 }

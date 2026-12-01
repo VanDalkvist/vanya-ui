@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-01
+
+### Fixed
+- Place the optional update action immediately after the version label.
+
 ## [3.4.0] - 2026-12-01
 
 ### Added
