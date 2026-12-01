@@ -77,9 +77,6 @@
   "confirmed_components": 48,
   "confirmed_vitest": 103,
   "confirmed_node": 18,
-  "confirmed_consumers": [
-    "VanDalkvist/ferma"
-  ],
   "unmeasured": [
     "WCAG conformance",
     "browser screenshot QA",
@@ -96,5 +93,6 @@
     "DX-01",
     "IMPACT-01"
   ],
-  "source_document": "docs/research/vanya-ui-design-system-audit-2026-11-23.md"
+  "source_document": "docs/research/vanya-ui-design-system-audit-2026-11-23.md",
+  "confirmed_consumer_count": 1
 }

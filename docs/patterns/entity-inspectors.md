@@ -29,7 +29,6 @@
 - «Следующий шаг» брать из авторитетного состояния проекта, не выдавать модельное предложение за согласованный план.
 - Сохранённые отчёты имеют дату. Если продукту нужна **однократная автоматическая первичная проверка**, её можно запускать при первом открытии инспектора после проверки кэша, с явным прогрессом, безопасным продолжением и защитой от дубликатов. Завершённый отчёт не запускается повторно без осознанного обновления. Учитывайте квоты и обработку приватных данных внешним провайдером.
 
-**Пример:** [Ferma semantic project insights](https://github.com/VanDalkvist/ferma/blob/feat/semantic-project-insights/src/components/desk/ProjectInsights.tsx).
 
 ## Ровная лента событий внутри инспектора
 
@@ -43,7 +42,6 @@
 - При узком viewport (включая 320 CSS px) разрешайте перенос **меток**, но не идентификатора или иконки. Не ломайте ширину контейнера на длинных сообщениях (`min-w-0`, `break-words`).
 - Проверяйте не только скриншот, но и реальные короткие, длинные, многоклассовые и безметочные события. Разные по длине значения не должны переставлять колонки.
 
-**Реализация-образец:** [Ferma CommitActivityRow](https://github.com/VanDalkvist/ferma/blob/feat/semantic-project-insights/src/components/desk/CommitActivityRow.tsx) — отдельно от политики классификации.
 
 ## Проверять перед выпуском
 
@@ -62,4 +60,3 @@
 - [Vanya UI — Typography](typography.md)
 - [Vanya UI — Working Surfaces](../composition/working-surfaces.md)
 
-**Первое внедрение:** [Ferma project inspector UX research](https://github.com/VanDalkvist/ferma/blob/feat/semantic-project-insights/docs/research/project-inspector-ux-2026-11-22.md). В документах дизайн-системы только общие правила, без частных данных пользователя.

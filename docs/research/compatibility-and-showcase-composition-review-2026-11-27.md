@@ -1,6 +1,6 @@
 # Compatibility and showcase composition review — 2026-11-27
 
-Baseline: main 6ae7c4ed06bb4905ba350ecd69009ff6f3c366dd, package 2.0.0. Cloudflare build ee8f2106-2b84-4ca2-9099-329f7be247dd SUCCESS; worker version 60694c53-17fb-4108-b37a-7d54788854b5 at 100%; 145/145 Vitest tests, 60 existing Stylelint findings, zero new. This is a bounded source review and implementation proposal, not rendered acceptance or authorization to remove unrelated public APIs. No consumer repositories inspected or modified.
+Baseline: main 6ae7c4ed06bb4905ba350ecd69009ff6f3c366dd, package 2.0.0. Verified historical build: 145/145 Vitest tests, 60 existing Stylelint findings, zero new. This is a bounded source review and implementation proposal, not rendered acceptance or authorization to remove unrelated public APIs. No consumer repositories inspected or modified.
 
 ## Compatibility cleanup
 

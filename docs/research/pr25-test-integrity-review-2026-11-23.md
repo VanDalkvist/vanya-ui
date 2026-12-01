@@ -2,17 +2,17 @@
 
 **Date:** 2026-11-23  
 **Source:** `VanDalkvist/vanya-ui` branch `fix/ux-13-16-interaction-browser-gate-20261123`, reviewed implementation SHA `0204ab53138ac4a7d17601f6ca4e8b5eaa30301f`. Base `main` remains unchanged.  
-**Scope:** #13 / #14 / #15 / #16 only. [Plan](../superpowers/plans/2026-11-23-arch-improvement-cycle-7-pr25.md), [canonical loop](https://github.com/VanDalkvist/arch-improvement-skills/blob/main/skills/arch-improvement-loop/SKILL.md), [arch-rules baseline](https://github.com/ai-meatbags/arch-rules/blob/main/arch-rules.md).
+**Scope:** #13 / #14 / #15 / #16 only. [canonical loop](https://github.com/VanDalkvist/arch-improvement-skills/blob/main/skills/arch-improvement-loop/SKILL.md), [arch-rules baseline](https://github.com/ai-meatbags/arch-rules/blob/main/arch-rules.md).
 
 > **Overall gate: VERDICT: FAIL / BLOCKED** — the full unit/typecheck/build and compiled-browser suites have not been executed on this SHA, and the black-box S9b product circuit cannot be claimed from source inspection. This is a documented architectural review and repair, **not** a false green or approval to merge.
 
 ## S0–S3: State checkpoints
 
 - S0: exact PR #25 head and main base obtained through authenticated GitHub, no local repo clone; changes confined to the existing PR feature branch.
-- S1: memory replay from `docs/arch-improvement/ledger.md` cycles 1–6; all prior browser PASS counts belong to **earlier commits** and do not carry forward.
+- S1: memory replay from prior internal review cycles; all prior browser PASS counts belong to **earlier commits** and do not carry forward.
 - S2: stage **prod** (public React library and showcase); runtime entrypoint `index.html` / `showcase.html` -> `src/showcase/main.tsx` -> `Showcase` -> `ShowcaseHeader`/`ComponentCatalog` -> the public exports `SegmentedControl`/`ThemeToggle`; optional browser QA -> `bun run build` -> `vite preview` -> Playwright. Critical AP-011/012/020/025/046/074/075/076, baseline AP-028/054/056/057/068/069. DB/auth/tenant rules not applicable. Library source-distribution remains in separate issue #18.
 - S3: the user already approved #13–16 as one PR and asked to review this solution. The repair is confined to acceptance/testing. API migration, release/tag and actual merge remain explicitly unapproved.
-- S4/S5: see findings and triage below. S6 written [plan](../superpowers/plans/2026-11-23-arch-improvement-cycle-7-pr25.md). S7 critical plan review rejected a dev-server-only browser gate and tautological receipt-only assertions. S8 bounded fixes landed in the same feature branch. S9 remains FAIL. S10 ledger and S11 memory are recorded separately. S12 STOP until the environment can run the true checks.
+- S4/S5: see findings and triage below. S6 prepared the plan. S7 critical plan review rejected a dev-server-only browser gate and tautological receipt-only assertions. S8 bounded fixes landed in the same feature branch. S9 remains FAIL. S10 ledger and S11 memory are recorded separately. S12 STOP until the environment can run the true checks.
 
 ## Architecture: four mandatory semantic probes (S9a source review)
 
@@ -102,4 +102,4 @@ Then inspect `browser-qa/artifacts/report/index.html` and its screenshots, commi
 
 ## S10 / S11 learning
 
-See [cycle 7 ledger](../arch-improvement/ledger.md) and [project memory](../arch-improvement/memory.md). Durable lesson: executable assertions need at least one observable downstream change and one negative control around original failure modes. A compiled-surface walking skeleton must precede claims about E2E readiness; fixture/mock or dev-only success is not sufficient.
+Durable lesson: executable assertions need at least one observable downstream change and one negative control around original failure modes. A compiled-surface walking skeleton must precede claims about E2E readiness; fixture/mock or dev-only success is not sufficient.

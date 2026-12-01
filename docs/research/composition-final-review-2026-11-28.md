@@ -2,7 +2,7 @@
 
 ## Объём и основания
 
-Ревью исходников, потребительских контрактов и фактического поведения витрины относительно production [2.0.0, 6ae7c4e](https://github.com/VanDalkvist/vanya-ui/commit/6ae7c4ed06bb4905ba350ecd69009ff6f3c366dd). Исходный кандидат ревью — [3c77412](https://github.com/VanDalkvist/vanya-ui/commit/3c7741239d1feebc836df827031c1969c4fd8f1a): 118 изменённых путей, 160 коммитов от production; с функционального GREEN 8578a0b изменялись только QA и журнал. Правила: AGENTS.md, DESIGN.md, docs/patterns/regression-gate.md, docs/versioning.md; закреплённые arch skills VanDalkvist/arch-improvement-skills@eeda1921e0cace214c2e04306db4e1dce82bb300. Работа в main, внешние потребители сохраняют pins.
+Ревью исходников, потребительских контрактов и фактического поведения витрины относительно production [2.0.0, 6ae7c4e](https://github.com/VanDalkvist/vanya-ui/commit/6ae7c4ed06bb4905ba350ecd69009ff6f3c366dd). Исходный кандидат ревью — [3c77412](https://github.com/VanDalkvist/vanya-ui/commit/3c7741239d1feebc836df827031c1969c4fd8f1a): 118 изменённых путей, 160 коммитов от production; с функционального GREEN 8578a0b изменялись только QA и журнал. Область ревью: библиотека, публичная витрина и регрессионная проверка.
 
 ## Архитектурная оценка
 
@@ -20,7 +20,7 @@
 | Escape во вложенном React-диалоге может закрыть внешний | P2 | Минимальный stopPropagation для Escape/cancel в fa36e4e; unit-сценарий 14c4c36, нативный сценарий 8ad559f. PASS: unit и нативный вложенный Escape; прежние два sibling-dialog сценария также прошли. |
 | README выдавал историческую версию 1.0.0 за текущую | P2 | Исправлено e9228cd и 96e5f19; ссылка на package.json и фактический production. |
 | Полноразмерная визуальная приёмка | P2 evidence | Все 176 пар сравнивались; 13 совпали, 163 различались. Просмотрены восемь контактных листов. Повтор 66 тёмных сцен сохранил все статусы. Дополнительный native compare 66 desktop/mobile сцен: 5 matched, 61 different, 0 missing. Cloudflare прервал вывод оригинальных PNG в лог после первого полного кадра и начала второго; детальная пара недоступна. Эталон неизменён. |
-| Независимое arch/product/design ревью | P2 evidence | Текущая авторская проверка выполнена. Отдельный подтверждённый Pi Durable reviewer не доступен в текущем интерфейсе; независимая приёмка остаётся NOT_VERIFIED. |
+| Независимое arch/product/design ревью | P2 evidence | Текущая авторская проверка выполнена. Отдельный независимый reviewer не доступен в текущем интерфейсе; независимая приёмка остаётся NOT_VERIFIED. |
 
 ## Визуальные изменения
 
@@ -28,7 +28,7 @@
 
 ## Граница выпуска
 
-Ранее подтверждено 139 Playwright + 155 Vitest + 55 Node + 3 Harness E2E на 8578a0b; 8 visual cases запускаются отдельно. Финальный кандидат исходников 8ad559f31548973f5e83dac3a7615ce54afdab93 добавляет исправление nested Escape и проверки. Отдельная Cloudflare validation-only сборка завершилась SUCCESS: 156/156 Vitest, 55/55 Node, 3/3 Harness E2E, оба typecheck, 7/7 targeted Playwright (4 keyboard, 2 sibling dialogs, 1 nested dialog), compiled Vite preview, design lint без новых нарушений. Installed consumer smoke: 2/2 PASS, npm 10.9.2/React 18.3.1 и Bun 1.4.4/React 19.0.0 на Node 24.22.1; в обоих случаях install, CLI, types, harnessLint, harnessNegative, compiledCss, compiledCssNegative, client, SSR PASS. RED-прогон старого hook через длинную команду отклонён API HTTP 400; результат RED отсутствует, причинность установлена по исходникам. Первый targeted browser build завершился на скачивании Chromium до тестов; следующая сборка дала 4/4 PASS для keyboard. Отдельная попытка consumer smoke была пропущена платформой. Точные результаты записаны в [ledger](../arch-improvement/ledger.md). Production trigger и release marker не изменялись. Нет новых CI, storage или внешних миграций. Версионирование 3.0.0, immutable tag и deploy остаются за gate. До независимой и требуемой визуальной приёмки статус цикла NOT_VERIFIED; возможное исключение требует отдельного явного решения владельца.
+Историческая приёмка: 156 Vitest, 55 Node, 3 Harness E2E, два typecheck, 7 целевых Playwright сценариев и два consumer smoke прошли на проверенном кандидате. Визуальная и независимая проверки остались открыты. Согласование нового baseline отдельно.
 
 
 ## Финальный результат выпуска

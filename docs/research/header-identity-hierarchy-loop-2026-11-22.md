@@ -12,8 +12,8 @@ User report: the GitHub and theme glyphs in the showcase header look darker than
 - `NavLinks.tsx` and `ActionLink.tsx`: default text uses `text-ink-soft/80` (80% alpha of the semantic muted ink).
 - `src/tokens.css`: `.ui-feedback-icon` used plain `var(--ink-soft)` (100% ink). Both GitHub and theme used this class; this **objectively causes a 100%-vs-80% mismatch** before considering glyph density.
 - `src/showcase/showcase.css`: GitHub glyph stays 14px in a 32px target, 44px on coarse pointer, theme glyph 14px in 32px; no need to enlarge/reposition or introduce a new color.
-- `VanDalkvist/vanya-arc/src/components/timeline/NowQuickLinks.tsx` already uses `/images/avatar/vanya-telegram.jpg` as a link to **the Telegram channel**, not as an account/profile-switching control. Transferring this image to the design system’s author link would introduce a new and inconsistent meaning.
-- `VanDalkvist/vanya-arc-brand/src/tokens.css`: light/dark `--ink-soft` differ through semantic theme variables; this should be preserved, not replaced with hard-coded greys.
+- The author avatar used for a separate social-channel link has a different semantic purpose. Preserve the compact external author link in this header.
+- The author avatar used for a separate social-channel link has a different semantic purpose. Preserve the compact external author link in this header.
 
 ## External research (reference only; no copied designs)
 

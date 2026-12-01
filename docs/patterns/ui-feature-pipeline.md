@@ -17,7 +17,7 @@ node /path/to/vanya-ui/scripts/ui-pipeline.mjs check --project /path/to/project
 node /path/to/vanya-ui/scripts/ui-pipeline.mjs verify --project /path/to/project --package app
 ```
 
-The CLI reads files, not git diffs. `inspect` returns source/library files to read and available local scripts. `check` verifies the base policy/dependency/import/script contract and requires a literal canonical tokens.css import in React source and reports matching paths, version and explicit Tailwind @source warnings. The bounded scan is a source precondition; confirm the actual global entry and built CSS separately. See [static enforcement research](../arch-improvement/static-design-enforcement.md). It does not certify component selection or layout. `verify` executes the installed canonical React design lint before build and browser scripts **locally** with npm/pnpm/yarn/bun. The isolated frozen lint toolchain may require npm registry; verify never installs or upgrades application dependencies, uses deployment secrets or deploys. In new React UI use `--mode react`; in monorepos specify `--package`. `--json` provides machine-readable status, `--dry-run` reports planned commands as NOT_RUN.
+The CLI reads files, not git diffs. `inspect` returns source/library files to read and available local scripts. `check` verifies the base policy/dependency/import/script contract and requires a literal canonical tokens.css import in React source and reports matching paths, version and explicit Tailwind @source warnings. The bounded scan is a source precondition; confirm the actual global entry and built CSS separately. It does not certify component selection or layout. `verify` executes the installed canonical React design lint before build and browser scripts **locally** with npm/pnpm/yarn/bun. The isolated frozen lint toolchain may require npm registry; verify never installs or upgrades application dependencies, uses deployment secrets or deploys. In new React UI use `--mode react`; in monorepos specify `--package`. `--json` provides machine-readable status, `--dry-run` reports planned commands as NOT_RUN.
 
 ## Agent lifecycle
 
@@ -89,7 +89,7 @@ See [DESIGN.md](../../DESIGN.md), [list-detail composition](list-detail-composit
 
 
 ## Static and compiled design gates (#33, #36)
-See [consumer quickstart](design-harness-quickstart.md) for the mandatory installed-package workflow and [static design enforcement](../arch-improvement/static-design-enforcement.md) for calibration history. Source inventory, scoped rules, actual compiled CSS and browser acceptance are distinct evidence. Product updates are opt-in.
+See [consumer quickstart](design-harness-quickstart.md) for the mandatory installed-package workflow. Source inventory, scoped rules, actual compiled CSS and browser acceptance are distinct evidence. Product updates are opt-in.
 
 ### Existing product baseline
 After explicit adoption, `ui-pipeline.mjs baseline --project <app> [--package <relative>]` captures actual CSS and JSX debt once, with exact source lines and a policy fingerprint. Review the product-owned baseline before committing it. Missing/invalid baseline or changed policy fails closed; automatic recapture is forbidden. Explicit baseline --migrate accepts only a non-growing subset of prior exact findings. Strict lint remains the default for new products.

@@ -85,71 +85,19 @@ npm run test:consumer -- FULL_40_CHAR_SHA --harness
 
 Первая осмысленная исходная версия — `0.2.0`. Номер сам по себе **не означает**, что тег создан.
 
-## Composition 3.0.0 — исторический production checkpoint
+## Verified historical installation pins
 
-28.11.2026 витрина [ui.vanya-arc.dev](https://ui.vanya-arc.dev/) выпущена из точного SHA [8fc08b24a40e978bf2d4e0900069f1488baf0ca0](https://github.com/VanDalkvist/vanya-ui/commit/8fc08b24a40e978bf2d4e0900069f1488baf0ca0). Предыдущая витрина 2.0.0 — [6ae7c4e](https://github.com/VanDalkvist/vanya-ui/commit/6ae7c4ed06bb4905ba350ecd69009ff6f3c366dd). Несовместимые изменения перечислены в [CHANGELOG](../CHANGELOG.md).
+The following public source identities describe historical checks. The current API and acceptance evidence must be checked independently before adoption.
 
-| Критерий | Статус на 28.11.2026 |
-| --- | --- |
-| PACKAGE_VERSION | PASS 3.0.0 |
-| BUILD_VERIFIED | PASS: 156 Vitest, 55 Node, 3 Harness E2E, typecheck/build/lint |
-| CONSUMER_SMOKE | PASS 2/2 на release SHA, React 18/npm и React 19/Bun |
-| FUNCTIONAL_BROWSER | PASS 140/140; 8 opt-in visual scenarios отдельно |
-| RELEASE_SITE | PASS: Cloudflare SUCCESS, 100% active traffic, live marker 3.0.0 |
-| UI_VERIFIED / independent review | NOT_VERIFIED; согласованное исключение только для Composition |
-| Visual baseline | 176 пар, strict FAIL (163 различия), новый baseline не утверждён |
-| TAGGED | UNTAGGED; annotated tag отсутствует при повторной проверке |
-| CONSUMER_UPDATED | Внешние pins сохранены |
+- [0.5.0](https://github.com/VanDalkvist/vanya-ui/tree/3d344042218c6a5323e2c51da0e7582bdca1d30a): verified initial harness candidate, consumer smoke 2/2.
+- [0.6.0](https://github.com/VanDalkvist/vanya-ui/tree/260a680c0fecb0491d3ccad3d176af11a090ca76): identity-capable candidate, verified consumer smoke.
+- [1.0.0 consumer-smoke pin](https://github.com/VanDalkvist/vanya-ui/tree/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b): both npm/React 18 and Bun/React 19 passed installation, types, CLI, lint, compiled CSS, client and SSR.
+- [3.0.0](https://github.com/VanDalkvist/vanya-ui/tree/8fc08b24a40e978bf2d4e0900069f1488baf0ca0): 156 Vitest, 55 Node, 3 harness E2E, 140 functional browser tests and two consumer smoke passed; visual acceptance separately scoped.
+- [3.0.1](https://github.com/VanDalkvist/vanya-ui/tree/03073cb25770df426bbcaa539c89a059ef68de1e): historical build and functional QA.
 
-Установка для отдельно согласованной миграции закрепляется полным SHA:
-`https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/8fc08b24a40e978bf2d4e0900069f1488baf0ca0`.
+## Production ownership
 
-Подробности и исключение: [Arch Loop Ledger](arch-improvement/ledger.md), [финальное ревью](research/composition-final-review-2026-11-28.md). Тег создаётся на проверенном release SHA через обычный Git; GitHub Release отдельно. Исторические подтверждённые теги сохраняются. Следующий содержательный production checkpoint, включая опубликованные изменения гайдов, требует нового SemVer.
-
-
-## История проверки харнесса
-
-0.5.0 и 0.6.0 — предыдущие проверенные кандидаты. Для исторического пилотного подключения см. проверенный 1.0.0 ниже и [harness quickstart](patterns/design-harness-quickstart.md). Существующие продукты сохраняют закреплённые версии до отдельного решения.
-
-### Проверенный кандидат для явного пилотного подключения
-
-**0.5.0 / BUILD_VERIFIED / UNTAGGED** — [`3d344042218c6a5323e2c51da0e7582bdca1d30a`](https://github.com/VanDalkvist/vanya-ui/commit/3d344042218c6a5323e2c51da0e7582bdca1d30a), 2026-11-25. Cloudflare CI: 125 Vitest, 37 Node, 3 harness E2E; реальные npm/React 18 и Bun/React 19 consumer smoke, включая отрицательные тесты линтинга и compiled CSS, прошли. Этот неизменяемый SHA доступен для явно согласованного пилотного внедрения. UI_VERIFIED и релизный тег открыты; на момент этого исторического пилота опубликованным релизом был 0.4.1. Установка кандидата через `https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/3d344042218c6a5323e2c51da0e7582bdca1d30a` с lockfile. Существующие продукты сохраняют закреплённые версии до отдельного решения.
-
-## Identity-capable candidate
-The 0.5.0 verified harness pin above predates `productMark` and contributor mode. The 0.6.0 candidate [`260a680c0fecb0491d3ccad3d176af11a090ca76`](https://github.com/VanDalkvist/vanya-ui/commit/260a680c0fecb0491d3ccad3d176af11a090ca76) passed Cloudflare CI: 131 Vitest, 46 Node, zero new design-lint findings, negative fixtures and both React/npm/Bun consumer combinations. Existing lockup defaults remain compatible. New identity work selects an approved mark explicitly; older pins use available APIs and existing approved assets. No automatic upgrades.
-
-## 1.0.0 — first stable major
-
-Owner approved merge and major promotion on 2026-11-25 based on the preceding green CI. Follow-up independent architecture/product review, visual regression review and live agent exercise are explicitly deferred. The 1.0.0 change is release metadata/documentation; the tested component and CLI implementation and dependency pin are preserved. The owner accepts the outstanding visual/agent risks for this release only. Product upgrades remain separate.
-
-### Статус 1.0.0 на 2026-11-26
-
-| Критерий | Результат |
-| --- | --- |
-| PACKAGE_VERSION | PASS 1.0.0 |
-| BUILD_VERIFIED | Production main [`7dad3ad810dcaedbca050b93c1e46e0995b590a8`](https://github.com/VanDalkvist/vanya-ui/commit/7dad3ad810dcaedbca050b93c1e46e0995b590a8), Cloudflare build `c6d6ecf8-968e-4930-984d-6cd029e9fde9`: 131 Vitest, 46 Node, types, compiled build, 0 новых нарушений дизайн-линтинга, deploy SUCCESS |
-| CONSUMER_SMOKE | PASS для [`a7c5a86356980e3319326d1a98e28f9f0b9a1d8b`](https://github.com/VanDalkvist/vanya-ui/commit/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b), build `64bde9dd-2af7-4fc7-a763-2eec65dc1716`, npm/React 18.3.1 и Bun/React 19.0.0: install, CLI, harness lint + negative, types, compiled CSS + negative, client, SSR |
-| UI_VERIFIED | NOT_VERIFIED для отдельной финальной визуальной приёмки |
-| LIVE_AGENT_EVAL | NOT_RUN, отложен |
-| TAGGED / GitHub Release | UNTAGGED / отсутствует на момент проверки; [текущий список релизов](https://github.com/VanDalkvist/vanya-ui/releases) |
-
-Для явно согласованного подключения используйте SHA с фактическим consumer-smoke 1.0.0:
-
-~~~sh
-bun add 'https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b'
-~~~
-
-Итоговый main SHA проверен production CI отдельно. Тег должен указывать на согласованный проверенный коммит; наличие тега проверяется отдельно. Документационные обновления после сборки не меняют эти закреплённые SHA.
-
-
-## Intentional site release checkpoint (2026-11-26)
-
-The public repository owns visual components, tokens, documentation and standalone showcase builds. Production site composition and deploy commands belong to the separate hosting application. Validate exact public source SHA with bun run verify:build; hand off the immutable pin to the site owner. Production deployment, package tags and manual consumer/browser QA are independently recorded. Do not add private runtime dependencies, hosting configuration or release lifecycle logic to this repository.
-
-
-## Test Cleanup 3.0.1 — текущий production checkpoint
-
-28.11.2026 [витрина](https://ui.vanya-arc.dev/) обновлена из [03073cb25770df426bbcaa539c89a059ef68de1e](https://github.com/VanDalkvist/vanya-ui/commit/03073cb25770df426bbcaa539c89a059ef68de1e). Cloudflare production SUCCESS; active version 100%, 2026-11-28T10:57:35.049416Z; фактическая шапка v3.0.1 проверена на мобильном скриншоте. 155 Vitest, 60 Node, 3 Harness E2E, TypeScript/build, design lint 0 новых, consumer smoke npm React 18.3.1 и Bun React 19.0.0 2/2, 142/142 functional Chromium, 6 opt-in visual contexts skipped. Новый пакет визуального захвата 56 снимков ранее проверен на 6d0ce62; полный парный отчёт и новый утверждённый baseline остаются NOT_VERIFIED. Точечная визуальная проверка live Minimap выполнена. TAGGED: NOT_VERIFIED (доступного annotated-tag write нет); независимая S9: NOT_VERIFIED. Для проверенного install pin используйте точный SHA 03073cb25770df426bbcaa539c89a059ef68de1e; потребители обновляются отдельно. [Ledger](arch-improvement/ledger.md).
+The library owns reusable visual components, tokens, documentation, tests and standalone preview. The hosting application owns production composition and deployment. Pin the public source SHA, validate library build, and verify the actual deployed application separately. Internal operational receipts and provider identifiers stay outside the public publication boundary.
 
 ## Native token distribution
 

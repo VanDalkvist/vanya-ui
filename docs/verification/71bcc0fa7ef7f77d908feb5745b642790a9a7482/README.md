@@ -49,7 +49,7 @@ The complete production suite includes geometry and negative controls, navigatio
 
 Axe has **15 contrast incomplete nodes per theme**: 12 SVG text nodes are separately measured using browser-resolved sRGB against actual `--ground` (minimum ratio **7.608:1 light / 9.285:1 dark**), while three `aria-hidden` decorative artwork glyphs are not text labels. Three additional artwork-link label-content incompletes are manually not applicable: the artwork has no meaningful visible text label and each link is named by its corresponding title. Open menu/drawer incompletes are empty. No rules are suppressed. The deliberately unnamed-slider negative control is detected and restores green afterward.
 
-Axe and visual checks discovered five bounded defects: FilterSelect label mismatch and premature hidden-portal focus; selected dark-menu contrast; unsupported generic-span labelling; forced-colors SVG label colors. All were fixed and rerun. See [Arch Loop findings and all four semantic probes](../../arch-improvement/browser-release-acceptance.md#cycle-33--local-production-acceptance-2026-11-25).
+Axe and visual checks discovered five bounded defects: FilterSelect label mismatch and premature hidden-portal focus; selected dark-menu contrast; unsupported generic-span labelling; forced-colors SVG label colors. All were fixed and rerun.
 
 The generic portable React-consumer check was **FAIL** for this authoring repository because the library does not depend on itself. Explicit `--mode visual` inspect/check/verify then ran the real build and full browser script successfully; it does not skip browser execution. The final complete browser rerun after the forced-colors correction used:
 

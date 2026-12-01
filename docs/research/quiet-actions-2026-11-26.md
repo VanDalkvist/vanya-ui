@@ -42,4 +42,3 @@ Existing ActionButton already renders a native button and owns pending/success/e
 - Show a form or confirmation with an explicit commitment and secondary command. Compare accent-text and filled emphasis only where needed; record rationale for any surface.
 - Test first-use discoverability without hover, keyboard focus, touch, long labels, disabled, pending and error recovery; both themes. WCAG compliance is a baseline, and visual usability requires separate observation.
 - Record observed results, including any difficulty locating actions; do not conclude borderless works universally from the references alone.
-- Existing implementation plan: [Quiet Loop](../superpowers/plans/2026-11-26-quiet-loop.md). No code edits or release in this research step.

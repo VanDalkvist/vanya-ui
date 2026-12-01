@@ -2,7 +2,7 @@
 
 ## Problem and provenance
 
-Vanya UI is a design-system product at `ui.vanya-arc.dev`, while `vanya-arc.dev` is the **author's personal site**, not a section of the design-system navigation. The showcase had a muted, underlined raw hostname in the primary navigation and hid it below 1150px. The repository link used a filled one-off SVG, different from the legacy Lucide outline `Github` icon already used in the author's `VanDalkvist/vanya-arc` source (`src/components/timeline/NowQuickLinks.tsx`, pinned `lucide-react ^0.575.0`). Current Vanya UI lucide-react no longer exports that legacy glyph.
+The personal author site and the design-system navigation have distinct roles. The author link is a compact external utility; the repository link uses an appropriate independently maintained icon.
 
 ## Source review
 
