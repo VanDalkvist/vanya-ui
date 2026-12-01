@@ -25,6 +25,10 @@ Public verification receipts may include the public commit SHA, public URL, test
 
 Follow the [contributor guide](contributing.md). Apply these existing publication and rights rules when preparing a contribution. Keep reusable contracts independent of consuming services and preserve explicitly approved references. Review public text, images and generated output as applicable; library verification does not certify privacy.
 
+## Shared module extraction
+
+For a reusable module extracted from application experience, publish only the generic capability, public references and independently authored synthetic fixtures. Consumer identities, source paths and revisions, adoption plans, private source excerpts, screenshots and feedback remain in the consumer's authorized context. This applies equally to code, design proposals, plans, ledgers, commit messages, tests, examples and generated artifacts. Review the complete proposed Git diff before writing to the public repository, including documentation-only commits; do not use a public denylist containing private identifiers. Keep real consumer integration tests and migration receipts in the consumer-owned context. Use generic conformance cases for library verification.
+
 ## Mandatory release checklist
 
 1. Review the complete commit diff, including generated files and deleted files (history remains public).
