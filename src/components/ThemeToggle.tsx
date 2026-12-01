@@ -7,6 +7,8 @@ import { twMerge } from "tailwind-merge";
 export interface ThemeToggleProps {
   className?: string;
   variant?: "dropdown" | "segmented";
+  markupTag?: string;
+  menuMarkupTag?: string;
 }
 
 const THEME_OPTIONS: { id: Theme; label: string; icon: typeof Sun }[] = [
@@ -18,6 +20,7 @@ const THEME_OPTIONS: { id: Theme; label: string; icon: typeof Sun }[] = [
 export function ThemeToggle({
   className,
   variant = "dropdown",
+  markupTag, menuMarkupTag,
 }: ThemeToggleProps) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
@@ -91,6 +94,7 @@ export function ThemeToggle({
   if (variant === "segmented") {
     return (
       <div
+        data-tag={markupTag}
         role="group"
         aria-label="Переключение темы оформления"
         className={twMerge(
@@ -132,6 +136,7 @@ export function ThemeToggle({
     }} className={twMerge("relative inline-block", className)}>
       <button
         ref={triggerRef}
+        data-tag={markupTag}
         type="button"
         onClick={() => { initialFocus.current = "selected"; setIsOpen((prev) => !prev); }}
         onKeyDown={(event) => {
@@ -153,6 +158,7 @@ export function ThemeToggle({
       {isOpen && (
         <div
           ref={menuRef}
+          data-tag={menuMarkupTag}
           id={menuId}
           role="menu"
           aria-label="Тема оформления"

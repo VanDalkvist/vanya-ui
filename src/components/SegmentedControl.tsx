@@ -9,6 +9,7 @@ export interface SegmentItem<T extends string = string> {
   count?: number;
   icon?: React.ReactNode;
   disabled?: boolean;
+  markupTag?: string;
 }
 
 /** A real tab must reference a matching tabpanel via aria-controls/aria-labelledby. */
@@ -107,6 +108,7 @@ export function SegmentedControl<T extends string = string>(props: SegmentedCont
           <button
             key={item.id}
             id={tab?.tabId}
+            data-tag={item.markupTag}
             data-segment-id={item.id}
             type="button"
             role={tabs ? "tab" : undefined}

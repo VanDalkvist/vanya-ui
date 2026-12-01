@@ -10,6 +10,8 @@ export interface EnergyDistributionItem {
   color?: string; // Caller-owned CSS color; defaults to the accent
   textColor?: string;
   icon?: LucideIcon;
+  /** Address of the corresponding legend item. */
+  markupTag?: string;
 }
 
 export interface EnergyRadarProps {
@@ -81,7 +83,7 @@ export const EnergyRadar: React.FC<EnergyRadarProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-1 text-meta">
         <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2">
           {resolvedItems.map((it) => (
-            <div key={it.id} className="flex items-center gap-1.5 whitespace-nowrap font-sans">
+            <div key={it.id} data-tag={it.markupTag} className="flex items-center gap-1.5 whitespace-nowrap font-sans">
               {it.icon ? <it.icon className="size-3 shrink-0" style={{ color: it.textColor }} aria-hidden="true" /> : <span className="size-2 rounded-full inline-block shrink-0" style={{ backgroundColor: it.color }} />}
               <span className="text-ink-soft" style={{ color: it.textColor }}>{it.label}:</span>
               <span className="font-mono font-medium text-ink">

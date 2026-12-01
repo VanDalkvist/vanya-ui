@@ -21,9 +21,11 @@ export interface InspectDrawerProps {
   size?: "default" | "wide";
   compactContext?: InspectorCompactContext;
   className?: string;
+  markupTag?: string;
+  closeMarkupTag?: string;
 }
 
-export function InspectDrawer({isOpen,title,onClose,children,size="default",compactContext,className}:InspectDrawerProps){
+export function InspectDrawer({isOpen,title,onClose,children,size="default",compactContext,className,markupTag,closeMarkupTag}:InspectDrawerProps){
  const modal=useModalDialog(isOpen,onClose);
  const {ref}=modal;
  const titleId=useId();
@@ -50,7 +52,7 @@ export function InspectDrawer({isOpen,title,onClose,children,size="default",comp
  },[isOpen,compactContext?.title]);
  if(!isOpen)return null;
  const collapsed=Boolean(compactContext&&compact);
- return <dialog {...modal} aria-labelledby={titleId} aria-modal="true"
+ return <dialog {...modal} data-tag={markupTag} aria-labelledby={titleId} aria-modal="true"
    data-has-compact-context={Boolean(compactContext)}
    className={twMerge("inspect-sheet fixed inset-y-0 right-0 left-auto m-0 ml-auto h-dvh max-h-none w-full max-w-[560px] border-0 border-l border-border bg-surface p-0 text-ink",
     size==="wide"&&"inspect-sheet--wide max-w-[min(1080px,96vw)]",className)}>
@@ -68,7 +70,7 @@ export function InspectDrawer({isOpen,title,onClose,children,size="default",comp
       {compactContext.status&&<span className="inspect-sheet__compact-status">{compactContext.status}</span>}
       {compactContext.actions&&<span className="inspect-sheet__compact-actions">{compactContext.actions}</span>}
      </div>}
-    <button type="button" onClick={onClose} aria-label="Закрыть инспектор"
+    <button data-tag={closeMarkupTag} type="button" onClick={onClose} aria-label="Закрыть инспектор"
      className="ui-feedback-icon grid size-9 shrink-0 cursor-pointer place-items-center rounded-xs">
      <X className="size-4" aria-hidden="true"/>
     </button>

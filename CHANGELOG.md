@@ -7,6 +7,11 @@
 ### Added
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
 
+## [4.0.3] - 2026-12-02
+
+### Added
+- Host-assigned markup addresses on navigation items, segments, filter controls and popup, theme control, version metadata/status, inspector and radar legend. The visual overlay remains independent of component APIs.
+
 ## [4.0.2] - 2026-12-01
 
 ### Changed

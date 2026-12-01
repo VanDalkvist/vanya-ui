@@ -7,6 +7,8 @@ export interface NavItem {
   label: string;
   href?: string;
   isActive?: boolean;
+  /** Stable address supplied by the host review map. */
+  markupTag?: string;
 }
 
 export interface NavLinksProps {
@@ -49,6 +51,7 @@ export function NavLinks({
           if (item.href) {
             return <a
               key={item.id}
+              data-tag={item.markupTag}
               href={item.href}
               aria-current={item.isActive ? (item.href.startsWith("#") || item.href.startsWith("/#") ? "location" : "page") : undefined}
               className={classes}
@@ -56,6 +59,7 @@ export function NavLinks({
           }
           return <button
             key={item.id}
+            data-tag={item.markupTag}
             type="button"
             onClick={() => onSelect?.(item.id)}
             aria-pressed={item.isActive}

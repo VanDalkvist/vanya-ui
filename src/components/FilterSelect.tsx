@@ -19,6 +19,10 @@ export interface FilterSelectProps {
  id?:string;
  /** Optional narrower/fuller menu, still constrained to the viewport. */
  menuWidth?:number;
+ /** Explicit address of the trigger; optional addresses for the opened popup and search. */
+ markupTag?:string;
+ menuMarkupTag?:string;
+ searchMarkupTag?:string;
 }
 
 /** A toolbar-friendly filter selector with a styled, searchable listbox.
@@ -27,7 +31,7 @@ export interface FilterSelectProps {
  */
 export function FilterSelect({
  label,value,onValueChange,options,className,emptyLabel="Все",allowEmpty=true,
- searchable,disabled=false,id,menuWidth=290,purpose="filter"
+ searchable,disabled=false,id,menuWidth=290,purpose="filter",markupTag,menuMarkupTag,searchMarkupTag
 }:FilterSelectProps){
  const generated=useId().replace(/:/g,"");
  const triggerId=id||"ui-filter-"+generated;
@@ -168,7 +172,7 @@ export function FilterSelect({
   else if(item.bottom>bounds.bottom)list.scrollTop+=item.bottom-bounds.bottom;
  },[open,keyboardActive,active,capped,position.visibility]);
  return <div className={clsx("ui-filter-select",className)} data-expanded={open||undefined} data-purpose={purpose}>
-  <button ref={triggerRef} id={triggerId} type="button" className="ui-filter-select-trigger"
+  <button data-tag={markupTag} ref={triggerRef} id={triggerId} type="button" className="ui-filter-select-trigger"
    disabled={disabled} aria-labelledby={triggerId+"-label "+triggerId+"-value"}
    aria-haspopup="listbox" aria-expanded={open} aria-controls={open?listId:undefined}
    onClick={e=>open?close():openMenu(0,e.detail===0)}
@@ -181,11 +185,11 @@ export function FilterSelect({
    <span id={triggerId+"-value"} className={clsx("ui-filter-select-value",!value&&"ui-filter-select-empty")} title={selectedLabel}>{selectedLabel}</span>
    <ChevronDown size={15} className="ui-filter-select-chevron" aria-hidden="true"/>
   </button>
-  {open&&createPortal(<div ref={panelRef} className="ui-filter-select-panel" style={position}
+  {open&&createPortal(<div data-tag={menuMarkupTag} ref={panelRef} className="ui-filter-select-panel" style={position}
    data-placement={position.top===undefined?"below":"floating"}>
    {doSearch&&<div className="ui-filter-select-search-wrap">
     <Search size={16} aria-hidden="true"/>
-    <input ref={searchRef} type="search" className="ui-filter-select-search"
+    <input data-tag={searchMarkupTag} ref={searchRef} type="search" className="ui-filter-select-search"
      aria-label={"Поиск по вариантам: "+label} value={query} onChange={e=>{setKeyboardActive(true);setQuery(e.target.value);}}
      onKeyDown={onMenuKey} aria-controls={listId} aria-activedescendant={capped[active]&&!capped[active].disabled?optionId(active):undefined}/>
    </div>}
