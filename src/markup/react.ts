@@ -1,5 +1,6 @@
 import {useEffect,useRef} from 'react';
 import {createMarkup,type MarkupController,type MarkupOptions} from './index';
+export {MarkupModeControl,type MarkupModeControlProps} from './mode-control';
 
 export type UseMarkupOptions=Omit<MarkupOptions,'root'>&{root:Document|Element|null};
 /** The host owns mode and root. Effects own controller lifetime. */

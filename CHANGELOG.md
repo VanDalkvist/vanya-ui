@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Added
+- Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
+
 ## [3.4.2] - 2026-12-01
 
 ### Changed

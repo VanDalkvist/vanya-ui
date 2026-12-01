@@ -1,7 +1,7 @@
 import React,{StrictMode} from 'react';
-import {render,act} from '@testing-library/react';
+import {render,act,fireEvent,screen} from '@testing-library/react';
 import {describe,it,expect} from 'vitest';
-import {useMarkup} from '../src/markup/react';
+import {useMarkup,MarkupModeControl} from '../src/markup/react';
 import {createMarkup,type MarkupMode} from '../src/markup';
 
 function Fixture({mode}:{mode:MarkupMode}){
@@ -23,4 +23,18 @@ describe('React markup adapter',()=>{
       act(()=>probe.setMode('addresses'));
     }finally{app.unmount();probe.destroy();}
   });
+});
+
+it('uses the shared controlled mode selector with caller-owned labels',()=>{
+  function Controlled(){
+    const [mode,setMode]=React.useState<MarkupMode>('off');
+    return <MarkupModeControl mode={mode} onChange={setMode} label="Review" labels={{off:'Off',addresses:'Addresses',components:'Components'}}/>;
+  }
+  const app=render(<Controlled/>);
+  try{
+    expect(screen.getByRole('button',{name:'Off'})).toHaveAttribute('aria-pressed','true');
+    fireEvent.click(screen.getByRole('button',{name:'Addresses'}));
+    expect(screen.getByRole('button',{name:'Addresses'})).toHaveAttribute('aria-pressed','true');
+    expect(screen.getByRole('button',{name:'Off'})).toHaveAttribute('aria-pressed','false');
+  }finally{app.unmount();}
 });

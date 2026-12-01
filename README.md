@@ -6,6 +6,10 @@ Vanya UI — дизайн-система Vanya Arc: React-компоненты, 
 
 На главной — рабочая волна с событиями. Ниже — каталог компонентов, типографика и правила интерфейсов.
 
+## Markup
+
+Optional [visual review markup](docs/patterns/markup.md) for standalone HTML and React: stable Z/E addresses, component names, shared overlay controller and offline bundle. Available in source; release verification is tracked separately.
+
 ## CLI — Vanya Arc / UI
 
 Установленная версия пакета с CLI предоставляет `vui`. В проекте с установленным пакетом используйте локальный бинарник:

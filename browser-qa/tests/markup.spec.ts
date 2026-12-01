@@ -2,9 +2,8 @@ import {test,expect,type Page} from '@playwright/test';
 import type {MarkupController,MarkupOptions} from '../../src/markup';
 
 declare global {interface Window {VanyaMarkup:{createMarkup(options:MarkupOptions):MarkupController};markup:MarkupController}}
-const sample='<style>body{margin:20px;font:16px sans-serif}section{max-width:500px}button{padding:10px}.scroll{height:70px;overflow:auto}.spacer{height:140px}dialog{padding:24px}svg{display:block}</style><section data-tag="Z01"><button id="apply" data-tag="E01" data-ui-component="ActionButton">Apply</button><output id="result">Ready</output><div id="list"><button data-tag="E02.1">First</button><button data-tag="E02.2">Second</button></div><svg width="100" height="40"><line data-tag="E03" x1="15" y1="2" x2="15" y2="35" stroke="black"/></svg><div class="scroll"><div class="spacer"></div><button data-tag="E04">Item</button></div><dialog><button data-tag="E05">Close</button></dialog></section>';
+const sample='<!doctype html><style>body{margin:20px;font:16px sans-serif}section{max-width:500px}button{padding:10px}.scroll{height:70px;overflow:auto}.spacer{height:140px}dialog{padding:24px}svg{display:block}</style><section data-tag="Z01"><button id="apply" data-tag="E01" data-ui-component="ActionButton">Apply</button><output id="result">Ready</output><div id="list"><button data-tag="E02.1">First</button><button data-tag="E02.2">Second</button></div><svg width="100" height="40"><line data-tag="E03" x1="15" y1="2" x2="15" y2="35" stroke="black"/></svg><div class="scroll"><div class="spacer"></div><button data-tag="E04">Item</button></div><dialog><button data-tag="E05">Close</button></dialog></section>';
 async function fixture(page:Page){
-  await page.goto('/');
   const response=await page.request.get('/markup.js');
   expect(response.ok()).toBe(true);
   const bundle=await response.text();
@@ -51,4 +50,34 @@ test('built markup preserves interaction, identity, SVG, clipping, dialog and te
   })).toBe(true);
   await page.evaluate(()=>{window.markup.destroy();window.markup.destroy();});
   await expect(page.locator('[data-vui-markup-layer]')).toHaveCount(0);
+});
+
+test('dense scoped markup reports overflow and stops scheduling when idle or off',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const response=await page.request.get('/markup.js');expect(response.ok()).toBe(true);
+  const bundle=await response.text();
+  const buttons=Array.from({length:300},(_,i)=>'<button data-tag="E'+String(i+1).padStart(3,'0')+'">'+(i+1)+'</button>').join('');
+  await page.setContent('<!doctype html><style>body{margin:16px;--ink:#eee;--surface:#222;--accent:#a8bb9f;background:#222;color:#eee}#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}button{min-width:0;height:18px;padding:0;overflow:hidden}</style><main data-tag="Z01" id="root"><div id="grid">'+buttons+'</div></main><button data-tag="E999">Outside root</button>');
+  const requests:string[]=[];const errors:string[]=[];
+  page.on('request',r=>requests.push(r.url()));page.on('pageerror',e=>errors.push(e.message));
+  await page.addScriptTag({content:bundle});
+  await page.evaluate(()=>{
+    const view=window as Window & {framesScheduled:number};
+    const original=requestAnimationFrame.bind(window);view.framesScheduled=0;
+    window.requestAnimationFrame=fn=>{view.framesScheduled++;return original(fn);};
+    window.markup=window.VanyaMarkup.createMarkup({root:document.querySelector('#root')!,scope:'example',mode:'addresses'});
+  });
+  await expect.poll(()=>page.evaluate(()=>window.markup.getTargets().length)).toBe(301);
+  const count=await page.evaluate(()=>window.markup.getTargets().filter(t=>t.status==='overflow').length);
+  expect(count).toBeGreaterThan(0);
+  const frameCount=()=>page.evaluate(()=>(window as Window & {framesScheduled:number}).framesScheduled);
+  await expect.poll(async()=>{const before=await frameCount();await page.waitForTimeout(250);return (await frameCount())-before;}).toBe(0);
+  await page.evaluate(()=>window.markup.setMode('off'));
+  const before=await frameCount();
+  await page.evaluate(()=>{document.querySelector('#grid')!.append(document.createElement('button'));window.dispatchEvent(new Event('resize'));});
+  await page.waitForTimeout(150);
+  expect(await frameCount()).toBe(before);
+  await expect(page.locator('[data-vui-markup-layer]')).toHaveCount(0);
+  expect(requests).toEqual([]);expect(errors).toEqual([]);
+  await page.evaluate(()=>window.markup.destroy());
 });
