@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [3.4.2] - 2026-12-01
+
+### Changed
+- The public showcase and agent documentation use the shared manual release controller and VersionLabel update action.
+
 ## [3.4.1] - 2026-12-01
 
 ### Fixed

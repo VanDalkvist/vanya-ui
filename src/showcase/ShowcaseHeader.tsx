@@ -1,6 +1,6 @@
 import React from "react";
-import { ActionLink, GitHubIcon, NavLinks, ThemeToggle, VanyaArcLockup, VersionLabel } from "../index";
-import { version } from "../../package.json";
+import { ActionLink, GitHubIcon, NavLinks, ThemeToggle, VanyaArcLockup } from "../index";
+import { ShowcaseVersion } from "./ShowcaseVersion";
 import { useActiveShowcaseSection } from "./useActiveShowcaseSection";
 
 import { longreadSections } from "./showcase-sections";
@@ -24,7 +24,7 @@ export function ShowcaseHeader({page="home"}:{page?:ShowcasePage}={}) {
        </ActionLink>
       <a className="showcase-github ui-feedback-icon" href="https://github.com/VanDalkvist/vanya-ui" target="_blank" rel="noopener noreferrer" aria-label="GitHub — исходники Vanya UI (новая вкладка)" title="GitHub — исходники"><GitHubIcon size={14} /></a>
       <ThemeToggle />
-      <VersionLabel version={version}/>
+      <ShowcaseVersion/>
     </div>
   </header>;
 }

@@ -10,3 +10,7 @@ P2 fix-now: missing autonomous release adoption. Reuse existing pure controller 
 
 ## Receipt
 Public source a1ae279e06ffcf07e7d47de45d530c95c80991f8 / 3.3.1. Existing production build terminal SUCCESS; 157/157 Vitest and 78/78 Node tests, typecheck and compiled CSS/prerender check passed. Public HTTPS GET https://ui.vanya-arc.dev/api/version returned exactly {"version":"3.3.1","update":false} in independent rendering; tests also cover true decision, rejected method and static fallback. Site-only vendor content hashes verified; public artifact contains generic module and public package metadata only. No new service, secret or public package export. Main showcase, build-in-public and agent page production entrypoints enabled; dev disabled. Browser/independent acceptance and next actual release canary remain pending. Public receipt excludes internal provider identifiers.
+
+
+## Manual release follow-up — 3.4.2 candidate
+The showcase and agent pages use the same VersionLabel with a shared manual release controller, exact generic vendor 0.3.0 and existing public endpoint. No navigation on discovery; explicit click revalidates the deployed release. Stable server snapshot preserves prerender/hydration. No new public package export or data. Full CI and live stale-tab browser journey pending.

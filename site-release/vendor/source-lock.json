@@ -1,9 +1,9 @@
 {
   "package": "@vanya/web-release-update",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "files": {
-    "index.mjs": "0132615881fdd7a225c492805279e9b16e32dc66",
+    "index.mjs": "9b74201a93b944a5492de37bf91d7a64be6ee42e",
     "server.mjs": "59a04e53961b6d3e27d5ff806c669bcb988b25b1",
-    "index.test.mjs": "18768494a367ac86d59940ba0eb518f36f347a9d"
+    "index.test.mjs": "8a2ef5184d9699c1b63e42f9e2167dfb10889f66"
   }
 }
