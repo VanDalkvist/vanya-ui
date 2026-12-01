@@ -18,12 +18,20 @@
     },
     "./tokens.css": "./src/tokens.css",
     "./lint": "./scripts/design-harness-bin.mjs",
-    "./check-built": "./scripts/consumer-built-css-bin.mjs"
+    "./check-built": "./scripts/consumer-built-css-bin.mjs",
+    "./markup": {
+      "types": "./src/markup/index.ts",
+      "import": "./src/markup/index.ts"
+    },
+    "./markup/react": {
+      "types": "./src/markup/react.ts",
+      "import": "./src/markup/react.ts"
+    }
   },
   "scripts": {
     "test": "bun run test:fast && bun run test:harness",
     "test:watch": "vitest",
-    "build": "bun run sync && node scripts/check-llm-publication.mjs && vite build && node scripts/finalize-published-licenses.mjs && bun run scripts/prerender.tsx && node scripts/check-built-ui.mjs",
+    "build": "bun run sync && node scripts/check-llm-publication.mjs && vite build && npm run build:markup && node scripts/finalize-published-licenses.mjs && bun run scripts/prerender.tsx && node scripts/check-built-ui.mjs",
     "lint:design:pilot": "node scripts/design-lint-pilot.mjs",
     "dev": "vite",
     "sync": "bun run scripts/sync.ts",
@@ -40,7 +48,8 @@
     "verify:local": "node scripts/ui-pipeline.mjs contribute --project . --json && npm run test:consumer -- --head",
     "typecheck:browser": "tsc --noEmit -p browser-qa/tsconfig.json --pretty false",
     "test:fast": "npm run typecheck:tests && vitest run && node --test scripts/experiment-catalog.test.mjs scripts/ui-pipeline.test.mjs scripts/check-built-ui.test.mjs scripts/native-ui-contract.test.mjs scripts/bootstrap-ui-pipeline.test.mjs scripts/install-ui-contract.test.mjs scripts/check-llm-publication.test.mjs .github/actions/ui-contract/check.test.mjs scripts/markdown-publication.test.mjs scripts/finalize-published-licenses.test.mjs scripts/check-release.test.mjs scripts/release-update.test.mjs browser-qa/visual-baseline.test.mjs browser-qa/visual-report-evidence.test.mjs && node scripts/check-release.mjs",
-    "verify:build": "bun run test:fast && bun run typecheck && bun run build"
+    "verify:build": "bun run test:fast && bun run typecheck && bun run build",
+    "build:markup": "node scripts/build-markup.mjs"
   },
   "dependencies": {
     "@vanya/brand": "github:VanDalkvist/vanya-arc-brand#83ade0e4b8bc486c0fbc52df8b04b317d8e40bb9",
