@@ -59,6 +59,10 @@ For branding follow the actual approval procedure; use temporary text-only ident
 
 Use the UI-01–UI-14 receipt and [reference routing](../../docs/patterns/ui-feature-pipeline.md#reference-routing) to select concrete checks; record required readings and source decisions in task-local notes. Keep applicable checks pending. N/A needs a task-specific reason; follow the pipeline's mandatory scope rules including UI-12 for new products and UI-13 for executable projects.
 
+### Optional visual review markup
+
+If the task or adopting workspace requires addressable visual review, read [Markup](../../docs/patterns/markup.md) and inspect the actual supported entrypoints at the chosen revision. Assign stable explicit `data-tag` addresses to meaningful regions and reviewable elements; retain the same semantic addresses across layout changes and iterations. Use the shared controller and the supported adapter or generated standalone bundle. A review prototype can start in addresses mode with a single visible toggle; ordinary app usage defaults to off. Preserve normal interaction and verify the address-to-source mapping, unique active scope, legibility, visibility, clipping, toggling and cleanup in a real browser. Record the exact artifact revision and verification outcome. No consumer-specific data, separate feedback system, implicit renumbering, or duplicated overlay implementation. If the pinned package lacks the feature, report the gap and propose a bounded upgrade separately. Keep public fixtures synthetic; consumer evidence remains consumer-owned.
+
 ## 3. Implement
 
 Apply the read canonical rules and actual pinned APIs. Build the requested surface with shared components and tokens. Keep product state, category identity, behavior and routes in the product. Preserve unrelated geometry, scroll, focus and navigation. For a missing reusable primitive, use the contribution path only within explicit authorization. Do not invent API, local lookalikes or unrelated redesign.
