@@ -7,6 +7,11 @@
 ### Added
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
 
+## [4.0.1] - 2026-12-01
+
+### Changed
+- Remove obsolete site hosting entrypoint, vendored release lifecycle and hosting-specific tests from the public visual library. Production composition is owned by a separate application.
+
 ## [4.0.0] - 2026-12-01
 
 ### Changed

@@ -186,13 +186,13 @@ bun run build     # production-сборка витрины в dist/
 bun run lint:design:pilot # source lint и отрицательные fixtures
 ```
 
-Сборщик — Vite 8, тесты — Vitest 5. `/` и `/showcase.html` используют одну React-точку входа. Сайт — **единый лонгрид** с разделами `/#composition`, `/#identity`, `/#principles`, `/#catalog`, `/#workspace`, `/#setup`. Прежний адрес `/guidelines/navigation/` перенаправляет на `/#browser-navigation`. При сборке HTML предварительно рендерится для агентов без JavaScript, а React гидратирует интерактивные примеры. Публичная конфигурация деплоя находится в [`wrangler.jsonc`](wrangler.jsonc), а секреты и токены — только в Cloudflare (никогда не в Git). Сборка и деплой выполняются Cloudflare Workers Builds при push/merge в `main`; см. [`docs/deployment.md`](docs/deployment.md).
+Сборщик — Vite 8, тесты — Vitest 5. `/` и `/showcase.html` используют одну React-точку входа. Сайт — **единый лонгрид** с разделами `/#composition`, `/#identity`, `/#principles`, `/#catalog`, `/#workspace`, `/#setup`. Прежний адрес `/guidelines/navigation/` перенаправляет на `/#browser-navigation`. При сборке HTML предварительно рендерится для агентов без JavaScript, а React гидратирует интерактивные примеры. Публичная библиотека собирает автономную витрину; её production-композиция и конфигурация хостинга принадлежат отдельному приложению. См. [docs/deployment.md](docs/deployment.md).
 
 Для агентов сайт отдаёт [`llms.txt`](https://ui.vanya-arc.dev/llms.txt) (читаемое оглавление), [`llms-full.txt`](https://ui.vanya-arc.dev/llms-full.txt) (генерируемая справка), [Markdown лонгрида](https://ui.vanya-arc.dev/index.md), [Markdown компонентов](https://ui.vanya-arc.dev/reference/components.md), `robots.txt`, `sitemap.xml`, canonical, JSON-LD и заранее отрендеренный HTML. Исходники документации — `DESIGN.md`, `docs/`, `skills/vanya-ui/SKILL.md` и корневой `llms.txt`. Карта публикации — `scripts/markdown-publication.mjs`; `scripts/sync.ts` генерирует публичные копии и полный корпус из этих источников. `llms.txt` — соглашение для агентов, не гарантия поисковой индексации; [спецификация](docs/agent-discovery.md). `registry.json` собирается из реальных экспортов.
 
 ## Публикация витрины
 
-Ветка `main` — источник production для Cloudflare Worker `vanya-ui`, обслуживающего `https://ui.vanya-arc.dev`. Cloudflare Workers Builds собирает проект, запускает тесты, проверяет типы и публикует `dist/` только после успешной сборки. Для конфигурации Worker используется публичный [`wrangler.jsonc`](wrangler.jsonc), а ключи деплоя хранятся в Cloudflare, не в репозитории. Детали и проверка: [`docs/deployment.md`](docs/deployment.md).
+Ветка `main` — источник публичной библиотеки и автономной витрины. Отдельное приложение сайта закрепляет проверенный SHA библиотеки и управляет production-деплоем `https://ui.vanya-arc.dev`. Публичный репозиторий выполняет проверочные сборки; конфигурация хостинга и секреты остаются за его пределами. Детали: [docs/deployment.md](docs/deployment.md).
 
 ## Лицензирование: код, исследования и фирменный знак
 

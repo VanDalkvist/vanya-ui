@@ -1,7 +1,7 @@
 # Agent entrypoint — Vanya Arc / UI
 
 ## Main-first production policy (owner decision, 2026-11-28)
-Work directly on main. Do not create implementation branches or PRs unless the owner explicitly requests them. Check current HEAD before each change and preserve concurrent work; use fast-forward only, never force-push. Deliver approved implementation batches to production through the existing exact-SHA release gate and SemVer checkpoint; no unnecessary branch or staging environment. If verification fails, keep the failed receipt and repair on main, then retry the same unpublished release version. Preserve explicit acceptance limitations and do not report unverified gates as passed.
+Work directly on main. Do not create implementation branches or PRs unless the owner explicitly requests them. Check current HEAD before each change and preserve concurrent work; use fast-forward only, never force-push. Deliver approved implementation batches through the exact-SHA verification gate and SemVer checkpoint; no unnecessary branch or staging environment. If verification fails, keep the failed receipt and repair on main, then retry the same unpublished release version. Preserve explicit acceptance limitations and do not report unverified gates as passed.
 
 ## Routine build / manual QA policy
 
@@ -46,7 +46,7 @@ Update `CHANGELOG.md` in the same batch with the dated version and all substanti
 
 ## Intentional site release checkpoint (2026-11-26)
 
-Commit and push coherent work freely. Production Cloudflare Builds on `main` watches `release/vanya-ui.trigger`. Create or update it with a short release description at an intentional release checkpoint after relevant verification and required approval, or explicitly start the existing trigger for the approved exact main SHA. First marker creation requests a build. Confirm terminal build outcome and active version separately. Native path filters may be bypassed for empty pushes, 20+ commits or 3000+ changed files. The site checkpoint preserves the package version/tag policy; non-main validation and public artifact/licensing checks remain active; consumer smoke is manual.
+The public repository owns visual components, tokens, documentation and standalone showcase builds. Production site composition and deploy commands belong to the separate hosting application. Validate exact public source SHA with bun run verify:build; hand off the immutable pin to the site owner. Production deployment, package tags and manual consumer/browser QA are independently recorded. Do not add private runtime dependencies, hosting configuration or release lifecycle logic to this repository.
 
 ## Editorial consistency gate
 
