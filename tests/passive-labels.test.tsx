@@ -1,7 +1,7 @@
 import React from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { ActionButton, Badge, Tag } from "../src";
+import { ActionButton, Badge, Tag, VersionLabel } from "../src";
 
 afterEach(cleanup);
 
@@ -41,4 +41,11 @@ it("uses an explicit command adjacent to a passive status",()=>{
   return <><Badge tone="success" label="Доступен"/><ActionButton onClick={()=>setOpen(true)}>Открыть статус</ActionButton>{open&&<p>Сервис работает</p>}</>;
  }
  render(<Example/>);fireEvent.click(screen.getByRole("button",{name:"Открыть статус"}));expect(screen.getByText("Сервис работает")).toBeVisible();
+});
+
+it("formats release metadata with exactly one v and preserves unprefixed machine identity",()=>{
+ const {rerender}=render(<VersionLabel version="1.2.3" title="Build provenance" aria-label="Application version 1.2.3"/>);
+ const label=screen.getByText("v1.2.3");expect(label).toHaveAttribute("data-ui-version","1.2.3");expect(label).toHaveAttribute("title","Build provenance");expect(label).toHaveAttribute("aria-label","Application version 1.2.3");expect(label).not.toHaveAttribute("tabindex");
+ rerender(<VersionLabel version="v1.2.3-dev"/>);expect(screen.getByText("v1.2.3-dev")).toHaveAttribute("data-ui-version","1.2.3-dev");
+ rerender(<VersionLabel version="V1.2.3+build.4"/>);expect(screen.getByText("v1.2.3+build.4")).toHaveAttribute("data-ui-version","1.2.3+build.4");
 });

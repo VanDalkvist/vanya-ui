@@ -209,7 +209,7 @@ References (independent sources; no copied method or layout):
 
 ## Quiet document editing and contextual commands
 
-Expose editable properties directly where safe. For a multi-field draft use visible labels, validation, an explicit save and recoverable cancel. Use ActionButton for commands, ActionLink for navigation, and aria-pressed for a persistent toggle with a readable state cue. Neutral and accent text actions share the same transparent plane. Reserve prominent confirmation for meaningful decisions. Show VersionLabel with the actual caller-provided SemVer as passive header metadata, aligned to the right in the utilities group; keep it visible across responsive layouts.
+Expose editable properties directly where safe. For a multi-field draft use visible labels, validation, an explicit save and recoverable cancel. Use ActionButton for commands, ActionLink for navigation, and aria-pressed for a persistent toggle with a readable state cue. Neutral and accent text actions share the same transparent plane. Reserve prominent confirmation for meaningful decisions. Show VersionLabel with the actual caller-provided SemVer formatted as `v1.2.3` (exactly one lowercase `v`) as passive header metadata, aligned to the right in the utilities group; keep it visible across responsive layouts.
 
 ### Documentation chapter composition
 

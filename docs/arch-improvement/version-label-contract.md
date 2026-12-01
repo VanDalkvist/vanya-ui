@@ -1,0 +1,3 @@
+# VersionLabel — focused contribution
+
+Baseline 3.2.1 / 06d1bcb99bf55af5aa1ddd8b7b0aef32ad5dbed1. Existing component already prefixes raw SemVer. Harden prefixed input and allow passive provenance without local component copies. Preserve tokens, typography, header composition and machine-readable version; native consumers retain their own runtime version. Scope: component, tests, canonical docs. Public generic examples only. Compatible optional metadata props: MINOR 3.3.0. Source inspection performed; local checkout/installed consumer and visual baseline unavailable. Exact production build gate required; manual browser/consumer/independent review remain NOT_VERIFIED unless separately executed.

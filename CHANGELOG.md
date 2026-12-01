@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-01
+
+### Added
+- VersionLabel accepts optional title and accessible label for caller-owned build provenance.
+
+### Fixed
+- VersionLabel renders exactly one lowercase v prefix, preserves raw SemVer in data-ui-version, and documents the same display convention for native consumers.
+
 ## [3.2.1] - 2026-11-30
 
 ### Changed
