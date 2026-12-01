@@ -68,3 +68,7 @@ For public API removals and refactors, inventory affected consumers across actua
 ## Build in Public — public experiment contract
 
 Every new library experiment must start with its public, reviewed `experiments/<id>/experiment.json` record, regardless of status. Follow [experiments/README.md](experiments/README.md) and the public safety boundary. Preserve negative results and update the record when status or preview changes. The catalog is discovered at build time; do not maintain a duplicate list or publish private consumer content. Verify the static public route and actual previews using the existing browser/release gate.
+
+## Internal work records
+
+Keep Arch Loop ledgers, memory, execution plans, provider diagnostics, private consumer references and unpublished QA receipts in the maintainer's restricted work archive. The public library retains reusable design contracts, synthetic fixtures, reviewed public research and reproducible checks. Do not recreate archived internal plan/ledger directories here. Review publication allowlists and links before each contribution.

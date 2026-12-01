@@ -45,3 +45,5 @@ Automated secret scanning is a supporting check, **not a substitute** for review
 
 - [Browser navigation and addressable views](browser-navigation.md)
 - [Vanya UI design source of truth](../../DESIGN.md)
+
+Internal planning records, operational ledgers, private consumer source references, provider build/deployment identifiers and restricted QA storage details belong in a private maintainer archive. Public guides and approved research may retain public source identities and reproducible technical conclusions. The public build must read only its approved source corpus and synthetic examples.
