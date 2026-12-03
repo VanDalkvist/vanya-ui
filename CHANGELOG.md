@@ -4,11 +4,13 @@
 
 ## [Unreleased]
 
-### Fixed
-- Center the VersionLabel status glyph in a stable square target derived from the canonical md size and icon tokens.
-
 ### Added
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
+
+## [4.0.4] - 2026-12-03
+
+### Fixed
+- Center the VersionLabel status glyph in a stable square target derived from the canonical md size and icon tokens.
 
 ## [4.0.3] - 2026-12-02
 
