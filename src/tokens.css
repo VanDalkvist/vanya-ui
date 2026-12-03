@@ -945,13 +945,11 @@
 
 /* Version metadata: an explicit release command appears only when available. */
 .ui-version-with-update{display:inline-flex;align-items:center;gap:0;flex-shrink:0;white-space:nowrap}
-.ui-version-update{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;min-width:32px;height:40px;min-height:40px;padding:0;border:0;background:transparent;border-radius:var(--radius-sm);color:var(--ink-soft);flex:none;cursor:pointer}
+.ui-version-update{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--size-md-height);min-width:var(--size-md-height);height:var(--size-md-height);min-height:var(--size-md-height);padding:0;border:0;background:transparent;border-radius:var(--radius-sm);color:var(--ink-soft);flex:none;cursor:pointer}
 .ui-version-update[data-variant=accent]{color:var(--accent)}
 .ui-version-update>svg{width:var(--size-md-icon);height:var(--size-md-icon);flex:none}
 .ui-version-update[aria-disabled=true]{cursor:default;opacity:1}
 .ui-version-update[aria-busy=true]{cursor:progress}
 .ui-version-update[data-glyph=spinner]>svg{animation:ui-version-spin .9s linear infinite}
 @keyframes ui-version-spin{to{transform:rotate(360deg)}}
-@media(max-width:1100px){.ui-version-update{height:44px;min-height:44px}}
-@media(pointer:coarse){.ui-version-update{width:44px;min-width:44px;height:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.ui-version-update[data-glyph=spinner]>svg{animation:none}}
