@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Center the VersionLabel status glyph in a stable, symmetric action target; use a 44×44px target for coarse pointers.
+
 ### Added
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
 
