@@ -4,8 +4,8 @@ import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,existsSync,readdirSync,
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawnSync} from "node:child_process";
-import {initializeApp,starterProblems} from "./init-ui-app.mjs";
-import {gitBlob} from "../modules/init-files/index.mjs";
+import {initializeApp,starterProblems} from "./composition.mjs";
+import {gitBlob} from "../file-installation/index.mjs";
 const uiSha="9729c4b33ba5bc32a984cd28bf96294513a73bed";
 function withRoot(fn){
  const root=mkdtempSync(join(tmpdir(),"vui-init-test-"));
@@ -80,8 +80,15 @@ test("manual initialization requires explicit verified runtime; copied bytes are
 }));
 test("existing CLI dispatch works from unrelated cwd",()=>withRoot(root=>{
  const project=join(root,"nested","app");
- const result=spawnSync(process.execPath,[new URL("./ui-pipeline.mjs",import.meta.url).pathname,"init","--project",project,"--name","Example","--ui-sha",uiSha,"--release","static","--json"],{cwd:root,encoding:"utf8"});
+ const result=spawnSync(process.execPath,[new URL("../../scripts/ui-pipeline.mjs",import.meta.url).pathname,"init","--project",project,"--name","Example","--ui-sha",uiSha,"--release","static","--json"],{cwd:root,encoding:"utf8"});
  assert.equal(result.status,0,result.stderr);
  assert.equal(JSON.parse(result.stdout).status,"initialized");
  assert.ok(existsSync(join(project,"src/App.tsx")));
 }));
+
+test("init modules have no imports from sibling implementation modules",()=>{
+ for(const module of ["init","template","release","composition-contract","file-installation"]){
+  const source=readFileSync(new URL("../"+module+"/index.mjs",import.meta.url),"utf8");
+  assert.doesNotMatch(source,/from\s*["']\.\.\//,module);
+ }
+});

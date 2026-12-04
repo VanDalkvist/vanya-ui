@@ -72,3 +72,7 @@ Every new library experiment must start with its public, reviewed `experiments/<
 ## Internal work records
 
 Keep Arch Loop ledgers, memory, execution plans, provider diagnostics, private consumer references and unpublished QA receipts in the maintainer's restricted work archive. The public library retains reusable design contracts, synthetic fixtures, reviewed public research and reproducible checks. Do not recreate archived internal plan/ledger directories here. Review publication allowlists and links before each contribution.
+
+## Initialization module boundary
+
+Independent new initialization capabilities belong under modules/<capability>/ with a public entrypoint. modules/init owns the orchestration and explicit composition root. The CLI delegates. Keep module names meaningful outside a single command; no duplicated template files, no sibling implementation imports in reusable init modules. [Module map](docs/patterns/init-modules.md).

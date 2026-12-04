@@ -4,7 +4,7 @@ import {resolve,relative,join,dirname,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {authoredInventory,componentUsage,tokenImports} from './design-source-inventory.mjs';
 import {inspectHarness,verificationFingerprint} from './design-harness.mjs';
-import {starterProblems} from './init-ui-app.mjs';
+import {starterProblems} from '../modules/init/composition.mjs';
 import {criteria} from './ui-acceptance.mjs';
 const libraryRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sourceExtensions=new Set(['.tsx','.jsx','.ts','.js','.mjs','.css','.scss','.html','.svg','.vue','.svelte']);

@@ -1,10 +1,10 @@
 // Composition root: independent init modules are wired only here.
 import {join} from "node:path";
-import {readRegular,readTree,digest,gitBlob,installFiles} from "../modules/init-files/index.mjs";
-import {createTemplateReader,buildManifest,protectedPaths,starterBuild} from "../modules/init-template/index.mjs";
-import {createReleasePreparation,releasePaths} from "../modules/init-release/index.mjs";
-import {createInitializer} from "../modules/init-app/index.mjs";
-import {checkStarter} from "../modules/init-contract/index.mjs";
+import {readRegular,readTree,digest,gitBlob,installFiles} from "../file-installation/index.mjs";
+import {createTemplateReader,buildManifest,protectedPaths,starterBuild} from "../template/index.mjs";
+import {createReleasePreparation,releasePaths} from "../release/index.mjs";
+import {createInitializer} from "./index.mjs";
+import {checkStarter} from "../composition-contract/index.mjs";
 const readTemplate=createTemplateReader({readTree});
 const prepareRelease=createReleasePreparation({readRegular,gitBlob});
 export const initializeApp=createInitializer({readTemplate,prepareRelease,buildManifest,digest,installFiles});

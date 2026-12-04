@@ -1,5 +1,14 @@
 # Init module architecture
 
-Composition root: scripts/init-ui-app.mjs. modules/init-app owns initialization use case and accepts all dependencies explicitly. modules/init-template owns the catalog profile and source manifest. modules/init-release owns release mode and validated runtime inputs. modules/init-files owns read/install/digest filesystem adapters. modules/init-contract compares actual protected files and release digest. No sibling-module imports; composition root supplies public functions. AppShell and CatalogSurface are separate public visual compositions in modules/app-shell and modules/catalog-surface; they use the existing UI primitives. All module sources are inside the library and no other repository is required to load the init CLI. The hosted profile accepts owner-supplied runtime files as verified input, and never fetches or executes remote code during initialization.
+The CLI delegates to modules/init/composition.mjs. modules/init/index.mjs owns initialization orchestration, with explicit dependencies. Independent modules:
 
-The protected template is compared against the installed compatible UI pin, and a build calls check --starter. This protects accidental drift; an operator who disables both the gate and its invocation can bypass it. Independent product/browser tests remain required. Do not add second implementations, generic registries or extra runtime.
+- modules/template — catalog profile files and manifest composition;
+- modules/release — release adapter preparation and source validation;
+- modules/file-installation — filesystem read/install/digest operations;
+- modules/composition-contract — protected file and release integrity checks;
+- modules/app-shell — public shared chrome;
+- modules/catalog-surface — public shared catalog composition.
+
+Only the composition root imports the independent initialization modules. They have no sibling implementation dependencies; no mandatory other repository checkout. Hosted profile receives approved runtime files as explicit inputs; the public UI does not contain the private runtime implementation. Template and release functions return files for the installer. No duplicate templates. Do not add prefixes encoding a particular consumer to reusable module names.
+
+The installed compatible template is the source of truth for protected files. Build invokes check --starter. This protects accidental drift; external acceptance must retain its own gate invocation. Product routes, identity, data and styles stay product-owned. Native browser tests, actual release endpoint and visual review are separate gates.
