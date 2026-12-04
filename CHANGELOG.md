@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Keep the shared app menu inside the viewport when open on narrow screens; use one native disclosure marker and verify open-menu geometry in generated browser tests.
+
 ### Added
 - Shared AppShell and CatalogSurface, protected catalog starter with explicit release runtime pin, independent init modules and composition integrity checks.
 - Portable vui init command and showcase-derived catalog template with immutable UI pin, protected build and browser verification, typed product data slots, strict lint and shared markup. Manual release retains its source lock and validates canonical adapters/runtime bytes.

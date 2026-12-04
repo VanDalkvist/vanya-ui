@@ -16,6 +16,13 @@ for(const width of [1440,1024,390,320]){
   await expect(page.locator("[data-vui-markup-layer]")).toHaveCount(0);
   await page.getByText("Меню",{exact:true}).click();
   await expect(page.getByRole("link",{name:"Каталог"})).toHaveAttribute("aria-current","page");
+  const menu=page.locator("[data-vui-app-menu] .ui-disclosure-content");
+  await expect(menu).toBeVisible();
+  const rect=await menu.boundingBox();
+  expect(rect).not.toBeNull();expect(rect.x).toBeGreaterThanOrEqual(0);expect(rect.x+rect.width).toBeLessThanOrEqual(width+1);
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.keyboard.press("Escape");await expect(menu).toBeHidden();
+  await page.getByText("Меню",{exact:true}).click();
   await page.getByRole("link",{name:"О приложении"}).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await expect(page.getByRole("heading",{level:1})).toHaveText("О приложении");

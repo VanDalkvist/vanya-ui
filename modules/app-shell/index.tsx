@@ -1,5 +1,4 @@
 import {useState, type ReactNode, type ComponentType} from "react";
-import {ChevronDown} from "lucide-react";
 import {VanyaArcLockup,type VanyaArcProductMarkProps} from "@vanya/brand";
 import {Disclosure} from "../../src/components/Disclosure";
 import {NavLinks, type NavItem} from "../../src/components/NavLinks";
@@ -28,7 +27,7 @@ export function AppShell({product,title,version,destinations,status,productMark,
   <header className="ui-app-header" data-vui-app-header="" data-tag="Z01">
    <a className="ui-app-brand" href="/" data-tag="E01"><VanyaArcLockup product={product} showMark={Boolean(productMark)} productMark={productMark} size="md"/></a>
    <Disclosure className="ui-app-menu" data-vui-app-menu="" data-tag="E02"
-    summary={<span className="ui-app-menu-label">Меню <ChevronDown size={14} aria-hidden="true"/></span>}
+    summary="Меню"
     onKeyDown={event=>{if(event.key==="Escape"&&event.currentTarget.open){event.currentTarget.open=false;event.currentTarget.querySelector("summary")?.focus();}}}>
     <NavLinks items={[...destinations]} className="ui-app-menu-links"/>
    </Disclosure>
