@@ -7,6 +7,7 @@ for(const width of [1440,1024,390,320]){
   await page.goto("/");
   await expect(page.locator("[data-vui-shell]")).toHaveCount(1);
   await expect(page.locator("[data-vui-app-header]")).toHaveCount(1);
+  await expect(page.locator("header:not(main header)")).toHaveCount(1);
   await expect(page.locator("[data-ui-version]")).toHaveText("v"+version);
   await expect(page.getByRole("heading",{level:1})).toHaveText("Каталог");
   await expect(page.getByRole("searchbox")).toBeVisible();

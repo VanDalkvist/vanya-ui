@@ -23,6 +23,8 @@ test("new directory: real generated files, immutable pin and mandatory checks",(
  assert.ok(manifest(project).scripts.build.includes("check --starter"));
  assert.equal(JSON.parse(read("vanya-ui.config.json")).mode,"strict");
  assert.ok(read("src/App.tsx").includes("AppShell"));
+ assert.ok(read("src/App.tsx").includes("<CatalogSurface {...useCatalog()}/>"));
+ assert.ok(read("src/routes.tsx").includes("useCatalog():CatalogSurfaceProps"));
  assert.ok(read("src/App.tsx").includes("ReleaseProvider"));
  assert.ok(read("src/style.css").includes('@import "@vanya/ui/tokens.css"'));
  assert.equal(JSON.parse(read("src/product.json")).name,'Test "UI"');
@@ -75,6 +77,17 @@ test("manual initialization requires explicit verified runtime; copied bytes are
  writeFileSync(join(runtime,"session.mjs"),original);
  initializeApp(args);
  assert.deepEqual(readFileSync(join(project,"vendor/release-runtime/session.mjs")),original);
+ const copiedLock=join(project,"vendor/release-runtime/source-lock.json");
+ assert.deepEqual(JSON.parse(readFileSync(copiedLock,"utf8")),pin);
+ const generated=manifest(project);
+ const lockBytes=readFileSync(copiedLock);rmSync(copiedLock);
+ assert.ok(starterProblems(project,generated,{required:true}).length,"missing source lock");
+ writeFileSync(copiedLock,lockBytes);
+ for(const path of ["src/release/Release.tsx","release-server.mjs","vendor/release-runtime/session.mjs"]){
+  const file=join(project,path),bytes=readFileSync(file);writeFileSync(file,"// altered");
+  assert.ok(starterProblems(project,generated,{required:true}).length,path);writeFileSync(file,bytes);
+ }
+
  assert.deepEqual(starterProblems(project,manifest(project),{required:true}),[]);
  assert.ok(readFileSync(join(project,"src/release/Release.tsx"),"utf8").includes("createReleaseSession"));
 }));
@@ -92,3 +105,14 @@ test("init modules have no imports from sibling implementation modules",()=>{
   assert.doesNotMatch(source,/from\s*["']\.\.\//,module);
  }
 });
+
+test("build configuration, pinned UI and browser script alias cannot bypass starter",()=>withRoot(root=>{
+ const project=join(root,"app");init(project);const m=manifest(project);
+ for(const path of ["vite.config.mjs","tsconfig.json"]){
+  const file=join(project,path),original=readFileSync(file);writeFileSync(file,"// changed");
+  assert.ok(starterProblems(project,m,{required:true}).length,path);writeFileSync(file,original);
+ }
+ assert.ok(starterProblems(project,{...m,dependencies:{...m.dependencies,"@vanya/ui":"4.0.4"}},{required:true}).length);
+ assert.ok(starterProblems(project,{...m,scripts:{...m.scripts,"test:e2e":"echo bypass"}},{required:true}).length);
+ for(const mode of ["none","visual"])assert.ok(starterProblems(project,m,{required:true,mode}).length,mode);
+}));

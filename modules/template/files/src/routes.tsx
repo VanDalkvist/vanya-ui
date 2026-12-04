@@ -1,16 +1,15 @@
 import {useState} from "react";
-import {CatalogSurface} from "@vanya/ui";
+import type {CatalogSurfaceProps} from "@vanya/ui";
 import {product,version} from "./product";
 
-function Catalog(){
+export function useCatalog():CatalogSurfaceProps{
  const [query,setQuery]=useState("");
- return <CatalogSurface query={query} onQueryChange={setQuery} state={{kind:"empty",title:"Каталог пока пуст",description:"Подключите источник данных для поиска."}}/>;
+ return {query,onQueryChange:setQuery,state:{kind:"empty",title:"Каталог пока пуст",description:"Подключите источник данных для поиска."}};
 }
 function About(){
  return <section data-tag="Z10"><p className="ui-type-body">{product} · v{version}</p></section>;
 }
-// Add only implemented destinations. Configure the host for each new path.
-export const routes=[
- {id:"catalog",label:"Каталог",href:"/",markupTag:"E10.01",Page:Catalog},
+// Additional destinations require a real page entry and host route. The home catalog is owned by App.
+export const additionalRoutes=[
  {id:"about",label:"О приложении",href:"/about/",markupTag:"E10.02",Page:About},
 ] as const;

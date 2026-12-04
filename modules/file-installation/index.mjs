@@ -16,7 +16,6 @@ export function readTree(root){
  }
  visit(root);return result;
 }
-export function digest(files){const hash=createHash("sha256");for(const name of Object.keys(files).sort()){const data=Buffer.from(files[name]);hash.update(JSON.stringify([name,data.length])).update(data);}return hash.digest("hex");}
 export function gitBlob(data){return createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");}
 export function installFiles(target,files){
  const root=resolve(target);

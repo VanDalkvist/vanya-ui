@@ -6,7 +6,7 @@
 
 ### Added
 - Shared AppShell and CatalogSurface, protected catalog starter with explicit release runtime pin, independent init modules and composition integrity checks.
-- Candidate portable vui init command and showcase-derived application template with explicit immutable UI pin, strict lint and shared markup.
+- Portable vui init command and showcase-derived catalog template with immutable UI pin, protected build and browser verification, typed product data slots, strict lint and shared markup. Manual release retains its source lock and validates canonical adapters/runtime bytes.
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
 
 ## [4.0.4] - 2026-12-03

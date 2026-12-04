@@ -1,8 +1,11 @@
-import {AppShell, WorkspaceEmptyState} from "@vanya/ui";
+import {AppShell, CatalogSurface, WorkspaceEmptyState} from "@vanya/ui";
 import {product,version} from "./product";
-import {routes} from "./routes";
+import {additionalRoutes,useCatalog} from "./routes";
 import {productMark} from "./identity";
 import {ReleaseProvider,useReleaseStatus} from "./release/Release";
+
+function CatalogPage(){return <CatalogSurface {...useCatalog()}/>;}
+const routes=[{id:"catalog",label:"Каталог",href:"/",markupTag:"E10.01",Page:CatalogPage},...additionalRoutes];
 
 function Workspace(){
  const route=routes.find(item=>item.href===location.pathname);

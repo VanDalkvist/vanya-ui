@@ -1,25 +1,45 @@
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 const templates=fileURLToPath(new URL("./templates/",import.meta.url));
-export const runtimeFiles=["package.json","index.mjs","session.mjs","session.d.mts","server.mjs"];
-export function createReleasePreparation({readRegular,gitBlob}){
- return ({release,runtime,lock})=>{
+const runtimeFiles=["package.json","index.mjs","session.mjs","session.d.mts","server.mjs"];
+const vendor="vendor/release-runtime/";
+const lockPath=vendor+"source-lock.json";
+const bridge="src/release/Release.tsx";
+const server="release-server.mjs";
+function validateLock(pin){
+ if(!/^[a-f0-9]{40}$/.test(pin?.sha??"")||pin.version!=="0.5.0"||runtimeFiles.some(name=>!(/^[a-f0-9]{40}$/.test(pin.files?.[name]??""))))throw Error("Release runtime requires an immutable 0.5.0 source lock");
+ return {sha:pin.sha,version:pin.version,files:Object.fromEntries(runtimeFiles.map(name=>[name,pin.files[name]]))};
+}
+function validateRuntime(read,pin,gitBlob){
+ const files={};
+ for(const name of runtimeFiles){
+  const data=read(name);
+  if(data.length>500000||gitBlob(data)!==pin.files[name])throw Error("Release runtime source mismatch: "+name);
+  files[vendor+name]=data;
+ }
+ if(JSON.parse(files[vendor+"package.json"].toString("utf8")).version!==pin.version)throw Error("Release runtime version mismatch");
+ return files;
+}
+export function createReleaseTools({readRegular,gitBlob}){
+ const adapter=release=>release==="static"?{[bridge]:readRegular(join(templates,"static.tsx"))}:{[bridge]:readRegular(join(templates,"manual.tsx")),[server]:readRegular(join(templates,"server.mjs"))};
+ function prepare({release,runtime,lock}){
   if(!["manual","static"].includes(release))throw Error("Select --release manual or --release static explicitly");
   if(release==="static"){
    if(runtime||lock)throw Error("Static mode cannot use a release runtime");
-   return {"src/release/Release.tsx":readRegular(join(templates,"static.tsx"))};
+   return adapter(release);
   }
   if(!runtime||!lock)throw Error("Manual release requires --release-runtime and --release-lock");
-  const pin=JSON.parse(readRegular(lock).toString("utf8"));
-  if(!/^[a-f0-9]{40}$/.test(pin.sha??"")||pin.version!=="0.5.0")throw Error("Release runtime requires an immutable 0.5.0 source lock");
-  const result={"src/release/Release.tsx":readRegular(join(templates,"manual.tsx")),"release-server.mjs":readRegular(join(templates,"server.mjs"))};
-  for(const name of runtimeFiles){
-   const data=readRegular(join(runtime,name));
-   if(data.length>500000||gitBlob(data)!==pin.files?.[name])throw Error("Release runtime source mismatch: "+name);
-   result["vendor/release-runtime/"+name]=data;
+  const pin=validateLock(JSON.parse(readRegular(lock).toString("utf8")));
+  return {...adapter(release),...validateRuntime(name=>readRegular(join(runtime,name)),pin,gitBlob),[lockPath]:JSON.stringify(pin,null,2)+"\n"};
+ }
+ function verify({release,read}){
+  for(const [path,bytes] of Object.entries(adapter(release))){
+   if(!read(path).equals(bytes))throw Error("Canonical release adapter changed: "+path);
   }
-  if(JSON.parse(result["vendor/release-runtime/package.json"].toString("utf8")).version!==pin.version)throw Error("Release runtime version mismatch");
-  return result;
- };
+  if(release==="manual"){
+   const pin=validateLock(JSON.parse(read(lockPath).toString("utf8")));
+   validateRuntime(name=>read(vendor+name),pin,gitBlob);
+  }
+ }
+ return {prepare,verify};
 }
-export function releasePaths(release){return release==="manual"?["src/release/Release.tsx","release-server.mjs",...runtimeFiles.map(name=>"vendor/release-runtime/"+name)]:["src/release/Release.tsx"];}

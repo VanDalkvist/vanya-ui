@@ -109,7 +109,7 @@ export function inspectProject({project='.',mode='auto',packageDir,requireStarte
   hasTokensImport:tokenImportFiles.length>0,tokenImportFiles,hasTailwindSource,
   browserScript:browserNames.find(name=>Boolean(scripts[name]))||null,
   buildScript:Boolean(scripts.build),
-  starterProblems:starterProblems(scanRoot,chosen?.data,{required:requireStarter}),
+  starterProblems:starterProblems(scanRoot,chosen?.data,{required:requireStarter,mode:finalMode}),
   scripts,manager:chosen?detectManager(chosen.dir,root):null,
   designHarness,componentUsage:usage,verificationFingerprint:fingerprint,
   documents:['skills/vanya-ui/SKILL.md','DESIGN.md','src/index.ts','src/tokens.css',
