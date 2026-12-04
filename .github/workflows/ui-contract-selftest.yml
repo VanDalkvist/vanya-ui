@@ -38,16 +38,18 @@ jobs:
             await page.goto("/");
             await expect(page.getByRole("heading",{level:1})).toHaveText("Каталог");
             await page.evaluate(()=>document.fonts.ready);
-            await page.screenshot({path:"visual/light-"+width+".png"});
+            await page.screenshot({path:"visual/light-"+width+".png",animations:"disabled"});
             await page.getByText("Меню",{exact:true}).click();
             await expect(page.getByRole("link",{name:"О приложении"})).toBeVisible();
-            await page.screenshot({path:"visual/menu-"+width+".png"});
+            await page.screenshot({path:"visual/menu-"+width+".png",animations:"disabled"});
+            const menu=await page.locator("[data-vui-app-menu] .ui-disclosure-content").boundingBox();
+            expect(menu).not.toBeNull();expect(menu.x).toBeGreaterThanOrEqual(0);expect(menu.x+menu.width).toBeLessThanOrEqual(width+1);
             await page.keyboard.press("Escape");
             await expect(page.getByRole("link",{name:"О приложении"})).toBeHidden();
             await page.getByRole("button",{name:/Тема оформления/}).click();
             await page.getByRole("menuitemradio",{name:"Тёмная"}).click();
             await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
-            await page.screenshot({path:"visual/dark-"+width+".png"});
+            await page.screenshot({path:"visual/dark-"+width+".png",animations:"disabled"});
             await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
            });
           }
