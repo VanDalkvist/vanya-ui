@@ -90,3 +90,7 @@ This is a role- and destination-based recommendation, **not** a mandate to add a
 **Vanya UI decision:** no custom router is added to the component library; URL/history compliance is an explicit product pattern, documented, demonstrated by the showcase, and must be checked in consuming applications.
 
 **Distinction:** this public reference is one longread, so sections use `/#...` anchors. Actual separate pages in consuming applications must still use their own routes.
+
+## Adaptive application header
+
+`AppShell` uses `NavLinks` with compact destination icons. The identity precedes the left-aligned navigation, then the utility group. On narrow screens the same native links display their supplied icons and retain accessible names, active state, URL, focus and browser history. Hosts supply the destination icons; no second menu or duplicated links are needed.

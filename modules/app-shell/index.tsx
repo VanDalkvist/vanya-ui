@@ -1,18 +1,18 @@
 import {useState, type ReactNode, type ComponentType} from "react";
-import {ChevronDown} from "lucide-react";
+import {ScanLine,Layers} from "lucide-react";
 import {VanyaArcLockup,type VanyaArcProductMarkProps} from "@vanya/brand";
-import {Disclosure} from "../../src/components/Disclosure";
+import {ActionButton} from "../../src/components/ActionButton";
 import {NavLinks, type NavItem} from "../../src/components/NavLinks";
 import {ThemeToggle} from "../../src/components/ThemeToggle";
 import {VersionLabel, type VersionStatusProps} from "../../src/components/VersionLabel";
-import {useMarkup, MarkupModeControl} from "../../src/markup/react";
+import {useMarkup} from "../../src/markup/react";
 import type {MarkupMode} from "../../src/markup";
 
 export interface AppShellProps {
  product:string;
  title:string;
  version:string;
- destinations: readonly (NavItem & {href:string})[];
+ destinations: readonly (NavItem & {href:string;icon:ReactNode})[];
  status?:VersionStatusProps;
  productMark?:ComponentType<VanyaArcProductMarkProps>;
  actions?:ReactNode;
@@ -27,14 +27,13 @@ export function AppShell({product,title,version,destinations,status,productMark,
   <a className="ui-app-skip" href="#main-content">К содержанию</a>
   <header className="ui-app-header" data-vui-app-header="" data-tag="Z01">
    <a className="ui-app-brand" href="/" data-tag="E01"><VanyaArcLockup product={product} showMark={Boolean(productMark)} productMark={productMark} size="md"/></a>
-   <Disclosure className="ui-app-menu" data-vui-app-menu="" data-tag="E02"
-    summary={<span className="ui-app-menu-label">Меню <ChevronDown size={14} aria-hidden="true"/></span>}
-    onKeyDown={event=>{if(event.key==="Escape"&&event.currentTarget.open){event.currentTarget.open=false;event.currentTarget.querySelector("summary")?.focus();}}}>
-    <NavLinks items={[...destinations]} className="ui-app-menu-links"/>
-   </Disclosure>
+   <div className="ui-app-nav" data-vui-app-nav="" data-tag="E02"><NavLinks items={[...destinations]} compactIcons/></div>
    <div className="ui-app-tools">
     {actions}
-    <div data-tag="E03"><MarkupModeControl mode={mode} onChange={setMode} label="Режим разметки" labels={{off:"Выкл.",addresses:"Z/E",components:"Компоненты"}}/></div>
+    <div className="ui-app-markup" role="group" aria-label="Режим разметки" data-tag="E03">
+     <ActionButton className="ui-app-icon-action" variant="text" size="md" aria-label="Z/E" title="Разметка Z/E" aria-pressed={mode==="addresses"} data-tag="E03.1" onClick={()=>setMode(current=>current==="addresses"?"off":"addresses")}><ScanLine aria-hidden="true"/></ActionButton>
+     <ActionButton className="ui-app-icon-action" variant="text" size="md" aria-label="Компоненты" title="Имена компонентов" aria-pressed={mode==="components"} data-tag="E03.2" onClick={()=>setMode(current=>current==="components"?"off":"components")}><Layers aria-hidden="true"/></ActionButton>
+    </div>
     <ThemeToggle markupTag="E04" menuMarkupTag="E04.01"/>
     <VersionLabel version={version} status={status} markupTag="E05" statusMarkupTag="E05.01"/>
    </div>

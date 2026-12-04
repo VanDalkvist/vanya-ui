@@ -1,6 +1,0 @@
-node_modules/
-dist/
-playwright-report/
-test-results/
-ui-receipt.json
-ui-verification.json

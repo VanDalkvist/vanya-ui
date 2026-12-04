@@ -23,26 +23,6 @@ When the policy changes, run `baseline --project <app> --migrate` explicitly aft
 
 For a representative browser adoption check, follow [consumer workspace specimen](../../browser-qa/README.md#consumer-harness-workspace-specimen-36). This is a scoped example and automated geometry/behavior evidence; inspect screenshots and perform a separate blind-agent exercise before claiming the full agent design loop verified.
 
-## Initialize a new React catalog application
+## Shared application composition
 
-Use the source-tree CLI or installed CLI at a verified compatible immutable SHA containing the same starter and shared AppShell/CatalogSurface.
-
-~~~sh
-node /path/to/vanya-ui/scripts/ui-pipeline.mjs init --project /path/to/new-app --name "Product" --ui-sha FULL_40_CHAR_VERIFIED_SHA --release static
-cd /path/to/new-app
-npm install
-npx playwright install chromium
-npm run dev
-~~~
-
-For npm 12 use the existing scoped consumer-smoke install arguments: `npm install --allow-remote=root --allow-git=all --ignore-scripts`. Commit the actual lockfile. Init accepts a new or empty real directory and writes files without installing dependencies, executing release code, or deploying. The caller selects and verifies the compatible SHA. For hosted applications select manual release mode:
-
-~~~sh
-vui init --project DIR --name PRODUCT --ui-sha VERIFIED_SHA --release manual --release-runtime DIR --release-lock FILE
-~~~
-
-Supply approved local runtime 0.5.0 and its source lock containing SHA, version and Git blob hashes for package.json, index.mjs, session.mjs, session.d.mts and server.mjs. Init copies the selected verified files and the minimal source-lock.json, generates the session bridge and response adapter. The host must authenticate GET /api/version and supply actual deployed SemVer; no-store is provided by the response adapter. Bind useReleaseGuard to actual unsaved work and verify the stale-tab journey. Static mode displays the actual package version passively.
-
-Edit src/routes.tsx: useCatalog returns typed CatalogSurfaceProps, product data and actions; the protected App renders CatalogSurface. Set product.json, identity.tsx and product.css as required. AppShell owns one header, native navigation disclosure, theme, version, markup and main. Home and About are actual static entries. Adding other static routes requires a deliberate supported template change; do not bypass protected build configuration. Production Markup starts off. Approved mark/favicon and font delivery/CSP remain product acceptance work.
-
-Run `vui plan` for the product scope; the starter already provides strict configuration and canonical build/browser scripts. Build invokes `vui check --starter --project .`. `vui verify --starter --project . --json` runs lint, build, compiled CSS and browser checks. Complete real product-specific tests, visual inspection and receipt review. Check compares protected files including Vite, TS and lint config to the compatible installed template, validates the initialized pin and canonical React verification mode, disallows competing browser scripts, and validates canonical release adapters and runtime hashes against the copied source lock. The guard protects accidental drift. Keep the independent invocation in acceptance. No release or installed-consumer acceptance follows from init alone.
+Use the public `AppShell` and `CatalogSurface` exports where appropriate. The host owns destination URLs and icons, identity, release status and product data; AppShell owns the common chrome and adaptive native navigation. Use `vui check`, `vui verify` and `vui review` for the universal UI contract. Application-specific initialization and release lifecycle integration belong to the application owner.

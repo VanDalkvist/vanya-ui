@@ -3,7 +3,6 @@
 import {readFileSync,existsSync,statSync,realpathSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {initializeApp} from '../modules/init/composition.mjs';
 import {checkProject} from './ui-contract.mjs';
 import {runConsumerLint} from './design-harness.mjs';
 import {adoptConsumer} from './adopt-ui-harness.mjs';
@@ -20,7 +19,7 @@ function parseArgs(argv){
  if(!Object.hasOwn(commandHelp,command))throw Error('Unknown command '+command+'; run vui --help');
  const allowed=new Set([...commandHelp[command].matchAll(/--([\w-]+)/g)].map(m=>m[1]));
  const options={};
- const boolean=new Set(['json','dry-run','migrate','starter']);
+ const boolean=new Set(['json','dry-run','migrate']);
  for(let i=0;i<tail.length;i++){
   const arg=tail[i];
   if(!arg.startsWith('--'))throw Error('Unexpected argument '+arg+'; run vui '+command+' --help');
@@ -56,10 +55,9 @@ function output(obj,asJson){
  }
 }
 const commandHelp={
- init:'init --project <dir> --name <product> --ui-sha <verified-compatible-sha> --release manual|static [--release-runtime dir --release-lock file] [--json]',
  inspect:'inspect --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
- check:'check --project <dir> [--starter] [--package app] [--mode auto|react|visual|none] [--json]',
- verify:'verify --project <dir> [--starter] [--package app] [--mode auto|react|visual|none] [--manager npm|pnpm|yarn|bun] [--build-script build] [--browser-script test:e2e] [--unit-script test:unit] [--dry-run] [--json]',
+ check:'check --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
+ verify:'verify --project <dir> [--package app] [--mode auto|react|visual|none] [--manager npm|pnpm|yarn|bun] [--build-script build] [--browser-script test:e2e] [--unit-script test:unit] [--dry-run] [--json]',
  adopt:'adopt --project <dir> --sources src,app [--css-output dist] [--package app] [--mode auto|react] [--json]',
  baseline:'baseline --project <dir> [--package app] [--mode auto|react] [--migrate] [--json]',
  lint:'lint --project <dir> [--sources src,app] [--package app] [--mode auto|react] [--json]',
@@ -75,7 +73,7 @@ function printHelp(command){
   return;
  }
  console.log('Vanya Arc / UI — vui\nNode >=20; portable source-tree entrypoint: node scripts/ui-pipeline.mjs\n\nConsumer commands:');
- for(const name of ['init','inspect','adopt','plan','check','verify','review','lint','baseline'])console.log('  vui '+commandHelp[name]);
+ for(const name of ['inspect','adopt','plan','check','verify','review','lint','baseline'])console.log('  vui '+commandHelp[name]);
  console.log('\nContributor command:\n  vui '+commandHelp.contribute+'\n\nOptions: --help, --version. Use vui <command> --help for details.');
  console.log('Consumer workflow: inspect → plan → implement → verify → review');
  console.log('Contributor workflow: read guide → prepare contribution → contribute --project <library> → review evidence');
@@ -96,10 +94,6 @@ export function runCli(argv){
   printHelp(argv[0]);return 0;
  }
  const {command,options}=parseArgs(argv);
- if(command==='init'){
-  const outcome=initializeApp({project:options.project,name:options.name,uiSha:options['ui-sha'],release:options.release,runtime:options['release-runtime'],lock:options['release-lock']});
-  output(outcome,options.json);return 0;
- }
  if(command==='contribute'){
   const outcome=verifyContribution(options);
   output(outcome,options.json);return ['passed','planned'].includes(outcome.status)?0:1;
@@ -123,7 +117,7 @@ export function runCli(argv){
   const review=reviewAcceptance(receipt,{projectInfo,verification});
   console.log(JSON.stringify(review,null,2));return review.status==='recorded'?0:1;
  }
- const info=inspectProject({project:options.project||'.',mode:options.mode||'auto',packageDir:options.package,requireStarter:Boolean(options.starter)});
+ const info=inspectProject({project:options.project||'.',mode:options.mode||'auto',packageDir:options.package});
  if(command==='adopt'){
   if(info.mode!=='react'||!info.package||!info.pinnedDependency)throw Error('adopt requires a selected React package with a pinned @vanya/ui dependency');
   const outcome=adoptConsumer({project:info.packageRoot,sources:options.sources?.split(','),cssOutput:options['css-output']});

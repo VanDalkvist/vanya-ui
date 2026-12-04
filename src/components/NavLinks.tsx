@@ -6,6 +6,7 @@ export interface NavItem {
   id: string;
   label: string;
   href?: string;
+  icon?: React.ReactNode;
   isActive?: boolean;
   /** Stable address supplied by the host review map. */
   markupTag?: string;
@@ -13,6 +14,7 @@ export interface NavItem {
 
 export interface NavLinksProps {
   items: NavItem[];
+  compactIcons?: boolean;
   onSelect?: (id: string) => void;
   nowLabel?: string;
   onNowClick?: () => void;
@@ -22,6 +24,7 @@ export interface NavLinksProps {
 
 export function NavLinks({
   items,
+  compactIcons = false,
   onSelect,
   nowLabel = "Сейчас",
   onNowClick,
@@ -33,6 +36,7 @@ export function NavLinks({
       className={twMerge(
         clsx(
           "inline-flex flex-wrap items-center gap-x-4 gap-y-2 select-none",
+          compactIcons && "ui-nav-responsive",
           className
         )
       )}
@@ -47,24 +51,29 @@ export function NavLinks({
               ? "text-accent font-semibold"
               : "text-ink-soft/80 font-medium"
           );
+          const iconMode=compactIcons&&item.icon!=null;
+          const content=iconMode?<><span className="ui-nav-icon" aria-hidden="true">{item.icon}</span><span className="ui-nav-label">{item.label}</span></>:item.label;
+          const accessible=iconMode?{title:item.label,"aria-label":item.label}:{};
           // URL navigation is native. onSelect handles only non-URL, local UI buttons.
           if (item.href) {
             return <a
               key={item.id}
+              {...accessible}
               data-tag={item.markupTag}
               href={item.href}
               aria-current={item.isActive ? (item.href.startsWith("#") || item.href.startsWith("/#") ? "location" : "page") : undefined}
               className={classes}
-            >{item.label}</a>;
+            >{content}</a>;
           }
           return <button
             key={item.id}
+            {...accessible}
             data-tag={item.markupTag}
             type="button"
             onClick={() => onSelect?.(item.id)}
             aria-pressed={item.isActive}
             className={classes}
-          >{item.label}</button>;
+          >{content}</button>;
         })}
       </div>
 

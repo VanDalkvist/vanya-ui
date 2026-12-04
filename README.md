@@ -249,3 +249,7 @@ Vanya UI — внутренняя дизайн-система для разра�
 ### Build in Public
 
 [Публичные эксперименты дизайн-системы](https://ui.vanya-arc.dev/build-in-public/) — запланированные исследования, макеты, результаты и отклонённые идеи. [Контракт добавления эксперимента](experiments/README.md). Запись включается в каталог при проверенной сборке сайта.
+
+## Shared application composition
+
+`AppShell` provides the shared header and main landmark; native navigation is aligned left before the icon utilities. Supply destination URLs, labels and icons. Narrow screens display the destination icons with accessible names. `CatalogSurface` provides search, filters and product-owned loading, empty, error and ready states. Host applications own the initialization and release lifecycle. See [browser navigation](docs/patterns/browser-navigation.md).

@@ -1,7 +1,7 @@
 # Agent entrypoint — Vanya Arc / UI
 
 ## Main-first production policy (owner decision, 2026-11-28)
-Work directly on main. Do not create implementation branches or PRs unless the owner explicitly requests them. Check current HEAD before each change and preserve concurrent work; use fast-forward only, never force-push. Deliver approved implementation batches through the exact-SHA verification gate and SemVer checkpoint; no unnecessary branch or staging environment. If verification fails, keep the failed receipt and repair on main, then retry the same unpublished release version. Preserve explicit acceptance limitations and do not report unverified gates as passed.
+Work directly on main. Do not create implementation branches or PRs unless the owner explicitly requests them. Check current HEAD before each change and preserve concurrent work; use fast-forward only, never force-push. Deliver directly in main with SemVer and scoped verification. Record failed or unavailable checks and repair in main. Preserve explicit acceptance limitations and do not report unverified gates as passed.
 
 ## Routine build / manual QA policy
 
@@ -9,7 +9,7 @@ Work directly on main. Do not create implementation branches or PRs unless the o
 
 ## Active development policy
 
-For approved library refactoring, remove obsolete public names, duplicate implementations and compatibility-only branches as part of the same change. Migrate in-repository callsites and current docs/tests. Prefer a coherent current architecture; preserve actual user outcomes and verification. SemVer applies at production checkpoints. Other consumer repositories and their immutable pins are outside the library-only refactor unless explicitly included.
+For approved library refactoring, remove obsolete public names, duplicate implementations and compatibility-only branches as part of the same change. Migrate in-repository callsites and current docs/tests. Prefer a coherent current architecture; preserve actual user outcomes and verification. SemVer applies at every substantive change set per the workspace rule. Other consumer repositories and their immutable pins are outside the library-only refactor unless explicitly included.
 
 **For any UI/visual feature in this or another project:** read [the canonical portable skill](skills/vanya-ui/SKILL.md) first, then inspect actual exports in `src/index.ts` and patterns in `DESIGN.md`.
 
@@ -37,9 +37,9 @@ Respect `DESIGN.md`, all license/source/publication policies and actual componen
 
 For visual design and UI composition consult Linear and Apple Human Interface Guidelines first; for design-system engineering, component anatomy, accessible primitives, registry, CLI and documentation consult shadcn/ui. The [reference canon](docs/research/design-reference-canon-2026-11-27.md) contains primary URLs, roles, local interpretations and acceptance checks. For each substantive design decision record the relevant source and its application to Vanya UI; preserve local brand, tokens and accessibility. Use the live reference if available; disclose offline or visual-evidence limits. No upstream asset or code copying is implied.
 
-## Mandatory SemVer at every substantive production checkpoint
+## Mandatory SemVer at every substantive change set
 
-Before each intentional production deployment that changes shipped UI, behavior, public API, tokens, CLI, or published documentation, compare against the last successfully deployed commit and bump `package.json.version` using SemVer. This includes bug fixes, visual refinements and Arch Loop repair batches. PATCH = backward-compatible fixes and refinements; MINOR = backward-compatible public features or APIs; MAJOR = incompatible public contract changes. Use the highest required increment for the batch. Never deploy two distinct substantive successful checkpoints with the same version. Group intermediate commits into one version per checkpoint; a retry of a failed, unpublished candidate may retain its version if its release scope is unchanged. Ledger-only and internal test-only changes with no production impact do not require a bump.
+For each substantive change set that changes shipped UI, behavior, public API, tokens, CLI or published documentation, bump package.json.version according to the workspace SemVer rule and update CHANGELOG.md. PATCH = compatible fixes; MINOR = compatible features; MAJOR = incompatible public contracts. No separate dev or RC version, staging branch, tag or deployment is required by the version bump.
 
 Update `CHANGELOG.md` in the same batch with the dated version and all substantive changes since the last deployed version. The existing header VersionLabel must read the actual package version at build time. Run the routine `bun run verify:build` gate (including `node scripts/check-release.mjs`); verify the terminal Cloudflare outcome and active deployment, then report version and SHA. If deployment is unconfirmed, report candidate status explicitly. Follow [release policy](docs/versioning.md). Package tags remain manual, verified and separate; consumers remain pinned to verified SHA.
 
@@ -73,6 +73,6 @@ Every new library experiment must start with its public, reviewed `experiments/<
 
 Keep Arch Loop ledgers, memory, execution plans, provider diagnostics, private consumer references and unpublished QA receipts in the maintainer's restricted work archive. The public library retains reusable design contracts, synthetic fixtures, reviewed public research and reproducible checks. Do not recreate archived internal plan/ledger directories here. Review publication allowlists and links before each contribution.
 
-## Initialization module boundary
+## Public composition boundary
 
-Independent new initialization capabilities belong under modules/<capability>/ with a public entrypoint. modules/init owns the orchestration and explicit composition root. The CLI delegates. Keep module names meaningful outside a single command; no duplicated template files, no sibling implementation imports in reusable init modules. [Module map](docs/patterns/init-modules.md).
+Keep generic visual components and layout contracts here. Application generators, host configuration, private runtime adapters and infrastructure composition belong to their application owner. The public UI library has no dependency on those tools. Navigation is native, left-aligned before utilities, and uses accessible destination icons on narrow AppShell layouts.
