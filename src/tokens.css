@@ -961,7 +961,7 @@
  .ui-app-brand { display:inline-flex; min-width:0; align-items:center; color:var(--ink); text-decoration:none; }
  .ui-app-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:var(--size-md-gap); min-width:0; }
  .ui-app-markup { display:flex; align-items:center; gap:var(--size-md-gap); }
- .ui-app-icon-action { display:inline-grid; place-items:center; width:var(--size-md-height); height:var(--size-md-height); padding:0; }
+ .ui-app-icon-action { display:inline-flex; align-items:center; justify-content:center; width:var(--size-md-height); height:var(--size-md-height); padding:0; }
  .ui-app-icon-action>svg,.ui-nav-icon>svg { width:var(--size-md-icon); height:var(--size-md-icon); }
  .ui-app-nav { min-width:0; justify-self:start; }
  .ui-nav-responsive [data-ui-nav-items] { flex-wrap:wrap; gap:var(--size-md-padding); }

@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [5.0.1] - 2026-12-04
+
+### Fixed
+- Center AppShell markup glyphs on both axes under the shared flex utility cascade. Add a focused real-component browser regression case.
+
 ## [5.0.0] - 2026-12-04
 
 ### Changed
