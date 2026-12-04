@@ -1,14 +1,57 @@
 name: Vanya UI contract action self-tests
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - review/starter-s9-20261204
 permissions:
   contents: read
 jobs:
-  contract-selftest:
+  architecture:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 8202b87167f0213e3750b73f7a83b3596e460add
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test .github/actions/ui-contract/check.test.mjs scripts/ui-pipeline.test.mjs scripts/bootstrap-ui-pipeline.test.mjs scripts/install-ui-contract.test.mjs
+      - run: git rev-parse HEAD
+      - run: node --test modules/init/init.test.mjs scripts/ui-pipeline.test.mjs scripts/bootstrap-ui-pipeline.test.mjs scripts/install-ui-contract.test.mjs .github/actions/ui-contract/check.test.mjs
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8202b87167f0213e3750b73f7a83b3596e460add
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cold start via public CLI
+        run: |
+          node scripts/ui-pipeline.mjs init --project "$RUNNER_TEMP/starter" --name "Example" --ui-sha 8202b87167f0213e3750b73f7a83b3596e460add --release static
+          test -f "$RUNNER_TEMP/starter/src/App.tsx"
+          test -f "$RUNNER_TEMP/starter/package.json"
+      - name: Invalid inputs and refusal
+        run: |
+          set -eu
+          before=$(sha256sum "$RUNNER_TEMP/starter/package.json")
+          if node scripts/ui-pipeline.mjs init --project "$RUNNER_TEMP/starter" --name "Other" --ui-sha 8202b87167f0213e3750b73f7a83b3596e460add --release static; then exit 1; fi
+          test "$before" = "$(sha256sum "$RUNNER_TEMP/starter/package.json")"
+          if node scripts/ui-pipeline.mjs init --project "$RUNNER_TEMP/invalid" --name "Example" --ui-sha main --release static; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/invalid"
+      - name: Real installation and immutable lock
+        run: |
+          cd "$RUNNER_TEMP/starter"
+          npm install --ignore-scripts --no-audit --no-fund
+          node --input-type=module -e 'import fs from "node:fs";const p=JSON.parse(fs.readFileSync("package-lock.json")); const expected="https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/8202b87167f0213e3750b73f7a83b3596e460add"; if(p.packages[""].dependencies["@vanya/ui"]!==expected||p.packages["node_modules/@vanya/ui"].resolved!==expected)process.exit(1)'
+          ./node_modules/.bin/vui check --starter --project .
+          npx --no-install playwright install --with-deps chromium
+      - name: Product verification (compiled app)
+        run: |
+          cd "$RUNNER_TEMP/starter"
+          ./node_modules/.bin/vui verify --starter --project . --json
