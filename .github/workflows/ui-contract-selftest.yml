@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
       - run: git rev-parse HEAD
       - run: node --test modules/init/init.test.mjs scripts/ui-pipeline.test.mjs scripts/bootstrap-ui-pipeline.test.mjs scripts/install-ui-contract.test.mjs .github/actions/ui-contract/check.test.mjs
   consumer:
