@@ -28,7 +28,7 @@ node "$UI/scripts/ui-pipeline.mjs" inspect --project "$APP" --mode "$MODE"
 node "$UI/scripts/ui-pipeline.mjs" plan --project "$APP" --mode "$MODE" --scope feature --task "Requested result" --target "/affected-route" > ui-receipt.json
 ~~~
 
-Adjust scope/task/target to the request. Create the empty target folder for new products. Keep receipts task-local and ignored. For new apps or approved adoption/migration, **read [quickstart](../../docs/patterns/design-harness-quickstart.md), [new product setup](../../docs/patterns/ui-feature-pipeline.md#new-product-setup) when new, and [versioning](../../docs/versioning.md)** before installing, bootstrapping or adopting. Follow the documented commands and verify the actual pin, lockfile, exports and CSS wiring. A feature in an already configured project uses its existing setup.
+Adjust scope/task/target to the request. Create the empty target folder for new products. Keep receipts task-local and ignored. For new apps or approved adoption/migration, **read [quickstart](../../docs/patterns/design-harness-quickstart.md), [new product setup](../../docs/patterns/ui-feature-pipeline.md#new-product-setup) when new, and [versioning](../../docs/versioning.md)** before installing, bootstrapping or adopting. Follow the documented commands and verify the actual pin, lockfile, exports and CSS wiring. A feature in an already configured project uses its existing setup. For a new empty React project, use the documented `vui init` command with an explicit verified compatible SHA when supported; then install and verify actual dependencies and adapt the generated shell to the product.
 
 ## 2. Read required sources before implementation
 

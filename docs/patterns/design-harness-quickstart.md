@@ -22,3 +22,19 @@ Inspect current pin, actual UI roots, component usage, CSS entry and build outpu
 When the policy changes, run `baseline --project <app> --migrate` explicitly after inspection; the operation accepts only a subset of exact prior findings. Fix new/changed debt first. Review the diff; automatic debt growth is prohibited. Do not change existing pins or deploy without authorization.
 
 For a representative browser adoption check, follow [consumer workspace specimen](../../browser-qa/README.md#consumer-harness-workspace-specimen-36). This is a scoped example and automated geometry/behavior evidence; inspect screenshots and perform a separate blind-agent exercise before claiming the full agent design loop verified.
+
+## Initialize a new React application
+
+Use the source-tree CLI (or installed CLI that includes init) with an explicit verified compatible SHA supporting Markup, productMark and the current harness:
+
+~~~sh
+node /path/to/vanya-ui/scripts/ui-pipeline.mjs init --project /path/to/new-app --name "Product" --ui-sha FULL_40_CHAR_VERIFIED_SHA
+cd /path/to/new-app
+npm install
+npx playwright install chromium
+npm run dev
+~~~
+
+For npm 12 use the existing scoped consumer-smoke install arguments: `npm install --allow-remote=root --allow-git=all --ignore-scripts`. Commit the generated lockfile. Use Node compatible with the generated Vite pin (see Vite engines). Init creates source files in a new or empty real directory; refuses existing contents and symlink target; no dependency installation, network, git, deployment, or fabricated acceptance. The explicit SHA is caller-selected, and the command checks syntax only; ensure actual compatibility before installation. Template uses the showcase-derived compact header, shared text-only lockup, ThemeToggle, semantic typography, SurfaceHeader, WorkspaceEmptyState and one shared markup controller. Review mode starts with addresses in dev, normal built app starts off. The initial screen has an explicit empty workspace; add product-specific real routes, data, actions and approved product mark/favicon. Manrope stylesheet follows the showcase's external font source; account for CSP/network or choose authorized self-hosted fonts. 
+
+The generated strict config and scripts already provide canonical design lint; after install run `vui adopt --project . --sources src --css-output dist` if the installed pin requires managed AGENTS wiring, then `vui plan --project . --scope new --mode react --task "Create the product" --target /`, `vui check`, `vui verify --project . --json`, actual browser inspection and receipt review. The starter browser tests exercise the built shell, theme persistence, shared markup toggle and narrow/wide geometry; run after build. A successful init only establishes file creation. No existing consumer is upgraded.

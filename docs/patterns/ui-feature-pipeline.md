@@ -48,6 +48,8 @@ Each row starts PENDING. For PASS, record evidence as e.g. `{"method":"browser",
 
 ## New product setup
 
+For an empty React project, the [init command](design-harness-quickstart.md#initialize-a-new-react-application) can generate the generic showcase-derived shell and strict wiring before dependency installation. It does not establish verified setup or visual acceptance.
+
 For a new official Vanya Arc service, UI-12 includes the [individual identity procedure](../identity/brand.md): approved distinct wave symbol, matching favicon, shared lockup and source/rights evidence. Pending approval means identity is not complete. Existing products retain their approved marks.
 
 1. Identify the requested product, user action, initial routes and data states. Keep product architecture and hosting within the user's request. Create the target folder. Inspect with `--mode react` for an intended React app even before package.json exists; a failed base check is expected before setup. Plan with `--project` and `--scope new`; record the intended mode/package.

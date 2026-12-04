@@ -3,6 +3,7 @@
 import {readFileSync,existsSync,statSync,realpathSync} from 'node:fs';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {initializeApp} from './init-ui-app.mjs';
 import {checkProject} from './ui-contract.mjs';
 import {runConsumerLint} from './design-harness.mjs';
 import {adoptConsumer} from './adopt-ui-harness.mjs';
@@ -44,6 +45,7 @@ function output(obj,asJson){
   if(obj.status==='fail'||obj.status==='blocked')for(const x of obj.problems||obj.issues||[])console.error('  ERROR: '+x);
   if(obj.warnings)for(const x of obj.warnings)console.log('  WARN: '+x);
   if(obj.checks)for(const x of obj.checks)console.log('  '+x.status+': '+x.script);
+  if(obj.nextSteps)for(const step of obj.nextSteps)console.log('  Next: '+step);
   if(obj.visualReview)console.log('Visual/interaction review: '+obj.visualReview+' (agent must verify independently)');
   if(obj.changed)for(const path of obj.changed)console.log('  wrote '+path);
   if(obj.designHarness)console.log('Design harness: '+obj.designHarness.status);
@@ -54,6 +56,7 @@ function output(obj,asJson){
  }
 }
 const commandHelp={
+ init:'init --project <dir> --name <product> --ui-sha <verified-compatible-sha> [--json]',
  inspect:'inspect --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
  check:'check --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
  verify:'verify --project <dir> [--package app] [--mode auto|react|visual|none] [--manager npm|pnpm|yarn|bun] [--build-script build] [--browser-script test:e2e] [--unit-script test:unit] [--dry-run] [--json]',
@@ -72,7 +75,7 @@ function printHelp(command){
   return;
  }
  console.log('Vanya Arc / UI — vui\nNode >=20; portable source-tree entrypoint: node scripts/ui-pipeline.mjs\n\nConsumer commands:');
- for(const name of ['inspect','adopt','plan','check','verify','review','lint','baseline'])console.log('  vui '+commandHelp[name]);
+ for(const name of ['init','inspect','adopt','plan','check','verify','review','lint','baseline'])console.log('  vui '+commandHelp[name]);
  console.log('\nContributor command:\n  vui '+commandHelp.contribute+'\n\nOptions: --help, --version. Use vui <command> --help for details.');
  console.log('Consumer workflow: inspect → plan → implement → verify → review');
  console.log('Contributor workflow: read guide → prepare contribution → contribute --project <library> → review evidence');
@@ -93,6 +96,10 @@ export function runCli(argv){
   printHelp(argv[0]);return 0;
  }
  const {command,options}=parseArgs(argv);
+ if(command==='init'){
+  const outcome=initializeApp({project:options.project,name:options.name,uiSha:options['ui-sha']});
+  output(outcome,options.json);return 0;
+ }
  if(command==='contribute'){
   const outcome=verifyContribution(options);
   output(outcome,options.json);return ['passed','planned'].includes(outcome.status)?0:1;
