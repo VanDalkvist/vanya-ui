@@ -13,18 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8202b87167f0213e3750b73f7a83b3596e460add
+          ref: d8595ab41d1f34a5766e7f70cdaf20043c3470e0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Build generated consumer
         run: |
-          node scripts/ui-pipeline.mjs init --project "$RUNNER_TEMP/starter" --name "Example" --ui-sha 8202b87167f0213e3750b73f7a83b3596e460add --release static
+          node scripts/ui-pipeline.mjs init --project "$RUNNER_TEMP/starter" --name "Example" --ui-sha d8595ab41d1f34a5766e7f70cdaf20043c3470e0 --release static
           cd "$RUNNER_TEMP/starter"
           npm install --ignore-scripts --no-audit --no-fund
-          npm run build
           npx --no-install playwright install --with-deps chromium
+          ./node_modules/.bin/vui verify --starter --project . --json
       - name: Capture compiled browser
         run: |
           cd "$RUNNER_TEMP/starter"
@@ -61,3 +61,18 @@ jobs:
           name: starter-visual-evidence
           path: ${{ runner.temp }}/starter/visual/
           retention-days: 7
+  contributor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d8595ab41d1f34a5766e7f70cdaf20043c3470e0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: git rev-parse HEAD
+      - run: node scripts/ui-pipeline.mjs contribute --project . --manager bun --json
