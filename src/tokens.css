@@ -953,3 +953,23 @@
 .ui-version-update[data-glyph=spinner]>svg{animation:ui-version-spin .9s linear infinite}
 @keyframes ui-version-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ui-version-update[data-glyph=spinner]>svg{animation:none}}
+
+/* App chrome and catalog composition: one shared header, one document scroll. */
+@layer components {
+ .ui-app-shell { min-height:100dvh; min-width:0; }
+ .ui-app-header { display:flex; align-items:center; flex-wrap:wrap; gap:var(--size-md-padding); position:sticky; top:0; z-index:30; padding:var(--size-md-padding) var(--spacing-scene); background:var(--ground); border-bottom:1px solid var(--border); }
+ .ui-app-brand { display:inline-flex; min-width:0; align-items:center; color:var(--ink); text-decoration:none; }
+ .ui-app-tools { margin-inline-start:auto; display:flex; flex-wrap:wrap; align-items:center; gap:var(--size-md-padding); min-width:0; }
+ .ui-app-menu { position:relative; flex:none; }
+ .ui-app-menu-label { display:inline-flex; align-items:center; gap:var(--size-md-padding); }
+ .ui-app-menu .ui-disclosure-content { position:absolute; inset-inline-start:0; top:100%; z-index:40; background:var(--surface); border:1px solid var(--border); padding:var(--size-md-padding); min-width:max-content; }
+ .ui-app-menu-links [data-ui-nav-items] { display:flex; flex-direction:column; align-items:flex-start; gap:var(--size-md-padding); }
+ .ui-app-main { min-width:0; padding:var(--size-md-padding) var(--spacing-scene) var(--spacing-focus); }
+ .ui-app-main>h1 { margin:0 0 var(--size-md-padding); overflow-wrap:anywhere; }
+ .ui-app-catalog { display:grid; gap:var(--size-md-padding); min-width:0; }
+ .ui-app-catalog-tools { display:flex; align-items:center; flex-wrap:wrap; gap:var(--size-md-padding); min-width:0; }
+ .ui-app-catalog-tools .ui-search-field { flex:1 1 12rem; min-width:0; }
+ .ui-app-skip { position:absolute; inset-inline-start:var(--spacing-scene); top:-100px; z-index:50; padding:var(--size-md-padding); color:var(--ink); background:var(--surface); }
+ .ui-app-skip:focus { top:0; }
+ @media(max-width:700px){ .ui-app-header {position:static;} .ui-app-tools {margin-inline-start:0;} }
+}

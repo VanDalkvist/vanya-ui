@@ -1,6 +1,6 @@
 export function checkProject(info){
- const problems=[],warnings=[];
- if(info.mode==='none')return {status:'skip',problems,warnings:['No UI surface detected; pass --mode visual/react if this is a new UI feature']};
+ const problems=[...(info.starterProblems??[])],warnings=[];
+ if(info.mode==='none')return {status:problems.length?'fail':'skip',problems,warnings:['No UI surface detected; pass --mode visual/react if this is a new UI feature']};
  if(!info.hasPolicy)problems.push('Create UI_CONTRACT.md referencing the canonical Vanya UI skill (see bootstrap-ui-pipeline.mjs)');
  if(info.mode==='react'){
   if(!info.package)problems.push('React UI needs a selected package.json; use --package');

@@ -1,0 +1,6 @@
+@import "@vanya/ui/tokens.css";
+@import "./product.css";
+@source "../node_modules/@vanya/ui/src";
+@source "../node_modules/@vanya/ui/modules/app-shell";
+@source "../node_modules/@vanya/ui/modules/catalog-surface";
+body { margin:0; background:var(--ground); color:var(--ink); font-family:var(--font-sans); }

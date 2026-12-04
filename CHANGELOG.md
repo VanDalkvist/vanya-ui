@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### Added
+- Shared AppShell and CatalogSurface, protected catalog starter with explicit release runtime pin, independent init modules and composition integrity checks.
 - Candidate portable vui init command and showcase-derived application template with explicit immutable UI pin, strict lint and shared markup.
 - Optional Markup entrypoints for DOM and React, stable Z/E addresses, component-name mode, noninteractive overlay, standalone generated script and generic integration guide.
 

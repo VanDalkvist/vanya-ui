@@ -20,7 +20,7 @@ function parseArgs(argv){
  if(!Object.hasOwn(commandHelp,command))throw Error('Unknown command '+command+'; run vui --help');
  const allowed=new Set([...commandHelp[command].matchAll(/--([\w-]+)/g)].map(m=>m[1]));
  const options={};
- const boolean=new Set(['json','dry-run','migrate']);
+ const boolean=new Set(['json','dry-run','migrate','starter']);
  for(let i=0;i<tail.length;i++){
   const arg=tail[i];
   if(!arg.startsWith('--'))throw Error('Unexpected argument '+arg+'; run vui '+command+' --help');
@@ -56,10 +56,10 @@ function output(obj,asJson){
  }
 }
 const commandHelp={
- init:'init --project <dir> --name <product> --ui-sha <verified-compatible-sha> [--json]',
+ init:'init --project <dir> --name <product> --ui-sha <verified-compatible-sha> --release manual|static [--release-runtime dir --release-lock file] [--json]',
  inspect:'inspect --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
- check:'check --project <dir> [--package app] [--mode auto|react|visual|none] [--json]',
- verify:'verify --project <dir> [--package app] [--mode auto|react|visual|none] [--manager npm|pnpm|yarn|bun] [--build-script build] [--browser-script test:e2e] [--unit-script test:unit] [--dry-run] [--json]',
+ check:'check --project <dir> [--starter] [--package app] [--mode auto|react|visual|none] [--json]',
+ verify:'verify --project <dir> [--starter] [--package app] [--mode auto|react|visual|none] [--manager npm|pnpm|yarn|bun] [--build-script build] [--browser-script test:e2e] [--unit-script test:unit] [--dry-run] [--json]',
  adopt:'adopt --project <dir> --sources src,app [--css-output dist] [--package app] [--mode auto|react] [--json]',
  baseline:'baseline --project <dir> [--package app] [--mode auto|react] [--migrate] [--json]',
  lint:'lint --project <dir> [--sources src,app] [--package app] [--mode auto|react] [--json]',
@@ -97,7 +97,7 @@ export function runCli(argv){
  }
  const {command,options}=parseArgs(argv);
  if(command==='init'){
-  const outcome=initializeApp({project:options.project,name:options.name,uiSha:options['ui-sha']});
+  const outcome=initializeApp({project:options.project,name:options.name,uiSha:options['ui-sha'],release:options.release,runtime:options['release-runtime'],lock:options['release-lock']});
   output(outcome,options.json);return 0;
  }
  if(command==='contribute'){
@@ -123,7 +123,7 @@ export function runCli(argv){
   const review=reviewAcceptance(receipt,{projectInfo,verification});
   console.log(JSON.stringify(review,null,2));return review.status==='recorded'?0:1;
  }
- const info=inspectProject({project:options.project||'.',mode:options.mode||'auto',packageDir:options.package});
+ const info=inspectProject({project:options.project||'.',mode:options.mode||'auto',packageDir:options.package,requireStarter:Boolean(options.starter)});
  if(command==='adopt'){
   if(info.mode!=='react'||!info.package||!info.pinnedDependency)throw Error('adopt requires a selected React package with a pinned @vanya/ui dependency');
   const outcome=adoptConsumer({project:info.packageRoot,sources:options.sources?.split(','),cssOutput:options['css-output']});

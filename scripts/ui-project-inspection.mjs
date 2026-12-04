@@ -4,6 +4,7 @@ import {resolve,relative,join,dirname,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {authoredInventory,componentUsage,tokenImports} from './design-source-inventory.mjs';
 import {inspectHarness,verificationFingerprint} from './design-harness.mjs';
+import {starterProblems} from './init-ui-app.mjs';
 import {criteria} from './ui-acceptance.mjs';
 const libraryRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const sourceExtensions=new Set(['.tsx','.jsx','.ts','.js','.mjs','.css','.scss','.html','.svg','.vue','.svelte']);
@@ -71,7 +72,7 @@ function selectPackage(root,packages,requested,mode){
  if(options.length>1)throw Error('Multiple UI packages found: '+options.map(x=>x.id).join(', ')+'. Select one using --package <relative path>');
  return options[0]||null;
 }
-export function inspectProject({project='.',mode='auto',packageDir}={}){
+export function inspectProject({project='.',mode='auto',packageDir,requireStarter=false}={}){
  if(!modes.includes(mode))throw Error('Unsupported mode '+mode);
  const root=resolve(project);
  if(!existsSync(root)||!statSync(root).isDirectory())throw Error('Project directory does not exist: '+root);
@@ -108,6 +109,7 @@ export function inspectProject({project='.',mode='auto',packageDir}={}){
   hasTokensImport:tokenImportFiles.length>0,tokenImportFiles,hasTailwindSource,
   browserScript:browserNames.find(name=>Boolean(scripts[name]))||null,
   buildScript:Boolean(scripts.build),
+  starterProblems:starterProblems(scanRoot,chosen?.data,{required:requireStarter}),
   scripts,manager:chosen?detectManager(chosen.dir,root):null,
   designHarness,componentUsage:usage,verificationFingerprint:fingerprint,
   documents:['skills/vanya-ui/SKILL.md','DESIGN.md','src/index.ts','src/tokens.css',

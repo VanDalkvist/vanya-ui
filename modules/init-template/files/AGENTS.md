@@ -1,0 +1,2 @@
+# Starter workflow
+Read UI_CONTRACT.md and installed @vanya/ui canonical skill. Edit product routes, identity and product.css; use CatalogSurface and its typed data states. Retain AppShell, protected files, strict lint, actual browser tests and build. Run vui check --starter and vui verify --starter. Add real product-specific browser journeys. For hosted releases use the generated adapter and actual authorized /api/version; connect useReleaseGuard to unsaved work and operations. No fake data, version or update result in runtime.
