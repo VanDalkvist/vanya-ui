@@ -53,77 +53,7 @@ export function lockedUiRange(spec,lock,installed){
  const root=lock?.packages?.[''];
  const entry=lock?.packages?.['node_modules/@vanya/ui'];
  if(!root||vanyaSpec(root)!==spec||!entry||installed?.name!=='@vanya/ui'||installed.version!==entry.version)return false;
- return typeof entry.version==='string'&&new RegExp('^'+range[1]+'\\.\\d+\\.\\d+
- if(typeof spec!=='string')return false;
- return /^(file:|link:|workspace:)/.test(spec)
-  || /(?:#|\/)[0-9a-f]{40}(?:\.tar\.gz)?$/i.test(spec)
-  || /^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(spec);
-}
-export function detectManager(dir,root){
- for(const home of [dir,root]){
-  if(existsSync(join(home,'bun.lock'))||existsSync(join(home,'bun.lockb')))return 'bun';
-  if(existsSync(join(home,'pnpm-lock.yaml')))return 'pnpm';
-  if(existsSync(join(home,'yarn.lock')))return 'yarn';
- }
- return 'npm';
-}
-function selectPackage(root,packages,requested,mode){
- if(requested){
-  const dir=resolve(root,requested);
-  if(!contained(root,dir))throw Error('--package must be inside --project');
-  const match=packages.find(p=>p.dir===dir)||(()=>{const data=json(join(dir,'package.json'));return data?{id:relative(root,dir)||'.',dir,data}:null})();
-  if(!match)throw Error('package.json not found in --package '+requested);
-  return match;
- }
- const options=mode==='react'||mode==='auto'?packages.filter(x=>hasReact(x.data)):packages;
- if(options.length>1)throw Error('Multiple UI packages found: '+options.map(x=>x.id).join(', ')+'. Select one using --package <relative path>');
- return options[0]||null;
-}
-export function inspectProject({project='.',mode='auto',packageDir}={}){
- if(!modes.includes(mode))throw Error('Unsupported mode '+mode);
- const root=resolve(project);
- if(!existsSync(root)||!statSync(root).isDirectory())throw Error('Project directory does not exist: '+root);
- const packages=packageLocations(root);
- const chosen=selectPackage(root,packages,packageDir,mode);
- const effectiveMode=mode==='auto'?(chosen&&hasReact(chosen.data)?'react':'visual'):mode;
- const scanRoot=chosen?chosen.dir:root;
- const files=scanSources(scanRoot);
- const visualFiles=files.filter(f=>['.tsx','.jsx','.vue','.svelte','.html','.css','.scss','.svg'].includes(extname(f).toLowerCase()));
- const finalMode=mode==='auto'&&effectiveMode==='visual'&&!visualFiles.length?'none':effectiveMode;
- const contracts=[root,...(chosen&&chosen.dir!==root?[chosen.dir]:[])].flatMap(dir=>policyFiles.map(name=>join(dir,name)));
- const policy=contracts.filter(existsSync).map(path=>read(path)).join('\n');
- const scanned=files.filter(f=>/\.(tsx|jsx|ts|js|mjs|css|scss|vue|svelte|html)$/.test(f)).slice(0,1200).map(path=>({path,source:read(path).slice(0,120000)}));
- const relevantSources=scanned.map(f=>f.source).join('\n');
- // A deliberately bounded literal import check; this is not a module graph or CSS parser.
- const authored=finalMode==='react'&&chosen?authoredInventory(scanRoot):scanned.map(({path,source})=>({name:relative(scanRoot,path),source}));
- const tokenImportFiles=tokenImports(authored);
- const hasTailwindSource=scanned.some(({path,source})=>/\.(css|scss)$/.test(path)&&/@source\s+['"][^'"]*@vanya\/ui\/src\/?['"]/.test(source.replace(/\/\*[\s\S]*?\*\//g,'')));
- const scripts=chosen?.data.scripts||{};
- const libraryVersion=json(join(libraryRoot,'package.json'))?.version||null;
- const designHarness=finalMode==='react'&&chosen?inspectHarness(scanRoot,scripts):null;
- const usage=finalMode==='react'&&chosen?componentUsage(authored):[];
- let fingerprint=null;
- if(designHarness?.status==='ready')try{fingerprint=verificationFingerprint(scanRoot,root)}catch(e){designHarness.status='invalid';designHarness.problems.push(e.message)}
- const installed=chosen?[chosen.dir,root].map(dir=>json(join(dir,'node_modules','@vanya','ui','package.json'))).find(p=>p?.name==='@vanya/ui'):null;
- return {
-  project:root,package:chosen?.id||null,packageRoot:scanRoot,
-  mode:finalMode,sourceFiles:files.length,visualFiles:visualFiles.length,
-  library:libraryRoot,libraryVersion,dependencySpec:chosen?vanyaSpec(chosen.data):null,installedVersion:installed?.version||null,
-  hasPolicy:/\bvanya\s*(?:[-/]\s*)?(?:arc\s*)?(?:[-/]\s*)?ui\b|@vanya\/ui/i.test(policy),
-  hasDependency:chosen?hasVanya(chosen.data):false,
-  pinnedDependency:chosen?(pinned(vanyaSpec(chosen.data))||lockedUiRange(vanyaSpec(chosen.data),json(join(chosen.dir,'package-lock.json')),installed)):false,
-  hasImport:/(?:from\s*['"]@vanya\/ui(?:\/[^'"]*)?['"]|import\s*['"]@vanya\/ui(?:\/[^'"]*)?['"]|@import\s*['"]@vanya\/ui(?:\/[^'"]*)?['"])/.test(relevantSources),
-  hasTokensImport:tokenImportFiles.length>0,tokenImportFiles,hasTailwindSource,
-  browserScript:browserNames.find(name=>Boolean(scripts[name]))||null,
-  buildScript:Boolean(scripts.build),
-  scripts,manager:chosen?detectManager(chosen.dir,root):null,
-  designHarness,componentUsage:usage,verificationFingerprint:fingerprint,
-  documents:['skills/vanya-ui/SKILL.md','DESIGN.md','src/index.ts','src/tokens.css',
-   'docs/patterns/list-detail-composition.md','docs/research/workspace-scroll-composition-2026-11-21.md',
-   'docs/patterns/browser-navigation.md',...criteria.map(c=>c.canonical)].filter((name,i,all)=>all.indexOf(name)===i).map(name=>join(libraryRoot,name))
- };
-}
-).test(entry.version)&&
+ return typeof entry.version==='string'&&new RegExp('^'+range[1]+'\\.\\d+\\.\\d+$').test(entry.version)&&
   typeof entry.resolved==='string'&&/^git\+ssh:\/\/git@github\.com\/VanDalkvist\/vanya-ui\.git#[0-9a-f]{40}$/.test(entry.resolved);
 }
 function pinned(spec){
@@ -184,7 +114,7 @@ export function inspectProject({project='.',mode='auto',packageDir}={}){
   library:libraryRoot,libraryVersion,dependencySpec:chosen?vanyaSpec(chosen.data):null,installedVersion:installed?.version||null,
   hasPolicy:/\bvanya\s*(?:[-/]\s*)?(?:arc\s*)?(?:[-/]\s*)?ui\b|@vanya\/ui/i.test(policy),
   hasDependency:chosen?hasVanya(chosen.data):false,
-  pinnedDependency:chosen?pinned(vanyaSpec(chosen.data)):false,
+  pinnedDependency:chosen?(pinned(vanyaSpec(chosen.data))||lockedUiRange(vanyaSpec(chosen.data),json(join(chosen.dir,'package-lock.json')),installed)):false,
   hasImport:/(?:from\s*['"]@vanya\/ui(?:\/[^'"]*)?['"]|import\s*['"]@vanya\/ui(?:\/[^'"]*)?['"]|@import\s*['"]@vanya\/ui(?:\/[^'"]*)?['"])/.test(relevantSources),
   hasTokensImport:tokenImportFiles.length>0,tokenImportFiles,hasTailwindSource,
   browserScript:browserNames.find(name=>Boolean(scripts[name]))||null,
