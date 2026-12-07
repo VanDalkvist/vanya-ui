@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [5.0.3] - 2026-12-08
+
+### Fixed
+- Correct the dependency validator source syntax after the 5.0.2 tag was created. Consumers should use this corrected release; 5.0.2 contains an invalid CLI module.
+
 ## [5.0.2] - 2026-12-08
 
 ### Fixed
