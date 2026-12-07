@@ -351,3 +351,21 @@ test('authored source and directory symlinks remain blocked',()=>fixture(root=>{
  symlinkSync(join(root,'shared'),join(root,'app/src/data.json'),'junction');
  assert.throws(()=>inspectProject({project:root}),/Unsupported authored symlink: src\/data\.json/);
 }));
+
+test('bounded Git UI range requires a matching native npm lock and installed release',()=>fixture(root=>{
+ react(root);
+ const path=join(root,'app/package.json'),pkg=JSON.parse(readFileSync(path,'utf8'));
+ const spec='github:VanDalkvist/vanya-ui#semver:5.*';
+ pkg.dependencies['@vanya/ui']=spec;writeFileSync(path,JSON.stringify(pkg));
+ const lockPath=join(root,'app/package-lock.json');
+ const version=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+ const lock={lockfileVersion:3,packages:{'':{dependencies:{'@vanya/ui':spec}},'node_modules/@vanya/ui':{version,resolved:'git+ssh://git@github.com/VanDalkvist/vanya-ui.git#'+'a'.repeat(40)}}};
+ assert.equal(inspectProject({project:root}).pinnedDependency,false);
+ writeFileSync(lockPath,JSON.stringify(lock));
+ assert.equal(inspectProject({project:root}).pinnedDependency,true);
+ assert.equal(checkProject(inspectProject({project:root})).status,'pass');
+ lock.packages['node_modules/@vanya/ui'].version='6.0.0';writeFileSync(lockPath,JSON.stringify(lock));
+ assert.equal(inspectProject({project:root}).pinnedDependency,false);
+ lock.packages['node_modules/@vanya/ui'].version=version;lock.packages['node_modules/@vanya/ui'].resolved='git+ssh://git@github.com/VanDalkvist/vanya-ui.git#main';writeFileSync(lockPath,JSON.stringify(lock));
+ assert.equal(inspectProject({project:root}).pinnedDependency,false);
+}));

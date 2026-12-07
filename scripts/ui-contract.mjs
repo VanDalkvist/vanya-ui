@@ -5,7 +5,7 @@ export function checkProject(info){
  if(info.mode==='react'){
   if(!info.package)problems.push('React UI needs a selected package.json; use --package');
   if(!info.hasDependency)problems.push('React UI must use a pinned @vanya/ui package dependency');
-  else if(!info.pinnedDependency)problems.push('Pin @vanya/ui to a verified immutable version/commit or local file/workspace dependency');
+  else if(!info.pinnedDependency)problems.push('Pin @vanya/ui to a verified immutable version/commit, a Git major range with matching native npm lock and installed release, or local file/workspace dependency');
   if(info.hasDependency&&!info.installedVersion)warnings.push('Installed @vanya/ui version not detected; inspect actual installed package before coding');
   if(info.installedVersion&&info.libraryVersion&&info.installedVersion!==info.libraryVersion)warnings.push('Installed @vanya/ui '+info.installedVersion+' differs from local guides '+info.libraryVersion+'; check installed APIs or explicitly upgrade');
   if(!info.hasTokensImport)problems.push('Import @vanya/ui/tokens.css in the global CSS entry or a side-effect JS/TS import (literal source check)');

@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [5.0.2] - 2026-12-08
+
+### Fixed
+- Accept bounded Git major ranges in consumer verification when a native npm lock resolves the declared range to an immutable commit and the installed version matches. Reject floating branches, missing locks and mismatched releases.
+
 ## [5.0.1] - 2026-12-04
 
 ### Fixed
