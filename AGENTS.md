@@ -1,7 +1,7 @@
 # Agent entrypoint — Vanya Arc / UI
 
-## Main-first production policy (owner decision, 2026-11-28)
-Work directly on main. Do not create implementation branches or PRs unless the owner explicitly requests them. Check current HEAD before each change and preserve concurrent work; use fast-forward only, never force-push. Deliver directly in main with SemVer and scoped verification. Record failed or unavailable checks and repair in main. Preserve explicit acceptance limitations and do not report unverified gates as passed.
+## Workspace policy
+Read [Projects Home AGENTS.md](https://github.com/VanDalkvist/projects-home/blob/main/AGENTS.md) (MAIN-001, Development-first, MOD-001). Preserve the product-specific verification and publication boundaries below.
 
 ## Routine build / manual QA policy
 
@@ -9,7 +9,7 @@ Work directly on main. Do not create implementation branches or PRs unless the o
 
 ## Active development policy
 
-For approved library refactoring, remove obsolete public names, duplicate implementations and compatibility-only branches as part of the same change. Migrate in-repository callsites and current docs/tests. Prefer a coherent current architecture; preserve actual user outcomes and verification. SemVer applies at every substantive change set per the workspace rule. Other consumer repositories and their immutable pins are outside the library-only refactor unless explicitly included.
+For approved library refactoring, remove obsolete public names, duplicate implementations and compatibility-only branches as part of the same change. Migrate in-repository callsites and current docs/tests. Prefer a coherent current architecture; preserve actual user outcomes and verification. SemVer applies at every substantive change set per the workspace rule. When a shipped contract changes, trace actual active consumer repositories and pins and update affected consumers in the same coordinated slice under Development-first. Unaffected consumers are outside the slice.
 
 **For any UI/visual feature in this or another project:** read [the canonical portable skill](skills/vanya-ui/SKILL.md) first, then inspect actual exports in `src/index.ts` and patterns in `DESIGN.md`.
 
