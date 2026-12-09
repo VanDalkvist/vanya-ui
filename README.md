@@ -57,13 +57,13 @@ node /path/to/vanya-ui/scripts/ui-pipeline.mjs verify --project /path/to/app --j
 
 ### ARIA tabs, theme menu and browser acceptance
 
-`SegmentedControl` defaults to **filters** (native buttons with `aria-pressed`), not pseudo-tabs. For real tab panels use `semantics="tabs"` with `TabSegmentItem.tabId`/`panelId`, matching `role="tabpanel"` and keyboard arrow/Home/End navigation. This changes prior default semantics; consumers relying on `role=tab` must migrate intentionally and review compatibility before upgrading their pinned SHA. The theme menu handles roving focus, Tab/Shift+Tab and Escape; the site header marks the viewport-active section through native URL fragments.
+`SegmentedControl` defaults to **filters** (native buttons with `aria-pressed`), not pseudo-tabs. For real tab panels use `semantics="tabs"` with `TabSegmentItem.tabId`/`panelId`, matching `role="tabpanel"` and keyboard arrow/Home/End navigation. This changes prior default semantics; consumers relying on `role=tab` must migrate intentionally and review compatibility when updating their installed package under DEP-001. The theme menu handles roving focus, Tab/Shift+Tab and Escape; the site header marks the viewport-active section through native URL fragments.
 
 Portable local browser verification: see [browser-qa](browser-qa/README.md), run `npm run test:browser` after installing the isolated pinned Playwright toolchain. It checks actual hit targets and captures screenshots, but only reviewed real-browser evidence can mark `UI_VERIFIED`. [Implementation and alternatives](docs/research/ux-13-16-repair-loop-2026-11-23.md).
 
 ## Версии и обновление потребителей
 
-Исторический checkpoint **1.0.0** (26.11.2026) — первая стабильная major-версия исходников. Production CI прошёл на [`7dad3ad8`](https://github.com/VanDalkvist/vanya-ui/commit/7dad3ad810dcaedbca050b93c1e46e0995b590a8); установочный SHA [`a7c5a863`](https://github.com/VanDalkvist/vanya-ui/commit/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b) прошёл также consumer-smoke для npm/React 18 и Bun/React 19. На момент проверки 26.11.2026 тег `v1.0.0` и GitHub Release ещё отсутствуют. Дополнительная визуальная приёмка и live-agent eval отложены владельцем. Продукты закрепляют полный SHA и lockfile. См. [статус и SemVer](docs/versioning.md), [историю изменений](CHANGELOG.md) и [проверку опубликованных релизов](https://github.com/VanDalkvist/vanya-ui/releases).
+Исторический checkpoint **1.0.0** (26.11.2026) — первая стабильная major-версия исходников. Production CI прошёл на [`7dad3ad8`](https://github.com/VanDalkvist/vanya-ui/commit/7dad3ad810dcaedbca050b93c1e46e0995b590a8); установочный SHA [`a7c5a863`](https://github.com/VanDalkvist/vanya-ui/commit/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b) прошёл также consumer-smoke для npm/React 18 и Bun/React 19. На момент проверки 26.11.2026 тег `v1.0.0` и GitHub Release ещё отсутствуют. Дополнительная визуальная приёмка и live-agent eval отложены владельцем. Для управляемых development-потребителей действует актуальный DEP-001; точный resolved SHA и lockfile сохраняют свидетельство фактической установки. См. [статус и SemVer](docs/versioning.md), [историю изменений](CHANGELOG.md) и [проверку опубликованных релизов](https://github.com/VanDalkvist/vanya-ui/releases).
 
 ## Айдентика Vanya Arc
 
@@ -105,13 +105,13 @@ Manrope — для интерфейсов, JetBrains Mono — для кода и
 
 ## Подключение
 
-Для локальной разработки можно использовать соседнюю копию библиотеки (`file:../vanya-ui`) — это не требует GitHub как точки входа в агентный пайплайн. Для удалённой установки закрепи **конкретный проверенный коммит**, а не плавающий `main`:
+Для явно выбранного локального эксперимента можно использовать исходный checkout без сетевой установки; постоянные декларации управляемых development-потребителей следуют DEP-001. Для текущего major 5 сначала подтвердите наличие подходящего неизменяемого Git SemVer-тега и используйте штатную установку:
 
 ```sh
-bun add 'https://codeload.github.com/VanDalkvist/vanya-ui/tar.gz/a7c5a86356980e3319326d1a98e28f9f0b9a1d8b'
+npm install 'git+ssh://git@github.com/VanDalkvist/vanya-ui.git#semver:5.*'
 ```
 
-Этот SHA содержит версию 1.0.0 и проверен в двух consumer-smoke окружениях. Сохраните lockfile. Установка зависимостей требует доступного registry/GitHub; `inspect`, `check` и `plan` работают локально. Исполняемый lint/verify может установить изолированный набор линтеров через npm ci.
+Исторический SHA `a7c5a86356980e3319326d1a98e28f9f0b9a1d8b` содержит версию 1.0.0 и проверен в двух consumer-smoke окружениях. Это историческое свидетельство. Сохраните фактический lockfile и проверьте установленный API. Установка зависимостей требует доступного registry/GitHub; `inspect`, `check` и `plan` работают локально. Исполняемый lint/verify может установить изолированный набор линтеров через npm ci.
 
 Требуются React 18 или 19, Tailwind CSS 4 и сборщик, который обрабатывает TypeScript/TSX из зависимостей. Контракт поставки — ESM source package: `exports`, `main`, `module` и `types` указывают на `src/index.ts`. Потребитель компилирует TS/TSX и обрабатывает CSS. `dist/` содержит витрину сайта. Поддержка CommonJS, Node без TSX-трансформации и npm-релиз пока не заявлена. Для установки и проверки совместимости см. [правила поставки](docs/versioning.md#контракт-поставки).
 
